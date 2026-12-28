@@ -1,1 +1,494 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Tehran Metro Emergency Logistics</title><meta http-equiv="refresh" content="0;url=./simulator/"><a href="./simulator/">Open the earthquake simulator</a></html>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tehran Metro Emergency Logistics</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1821;--panel:#152431;--border:#2c4252;--text:#edf4f5;--dim:#b3c9d6;--lime:#c0f1a0;--blue:#77dcec;--red:#ff9e86;--yellow:#f9d181}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:13px/1.72 Tahoma,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--lime)}
+button,select{background:#1b3040;border:1px solid #3b5668;border-radius:7px;padding:5px 10px}
+button:hover,select:hover{border-color:var(--lime)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue)}
+select{width:100%;padding:7px 6px}label,summary{cursor:pointer}h2,h3,p{margin:0}h2{font-size:15px}h3{font-size:13px}
+bdi,.num{font-variant-numeric:tabular-nums}small,.dim{font-size:12px;color:var(--dim)}.hot{color:var(--red)}.ok{color:var(--lime)}.cold{color:var(--blue)}
+.wrap{max-width:1550px;margin:auto;padding:14px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden;min-width:0}
+.pad{padding:14px}.stack{display:grid;gap:12px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.accent,[aria-pressed=true]:not([data-check]){background:var(--lime);color:#142724;font-weight:bold;border-color:var(--lime)}
+.key{margin:13px 0 2px}.key bdi{color:var(--lime);font-size:15px}input[type=range]{direction:ltr;display:block;width:100%;margin:1px 0;height:20px}
+#event{margin:11px 0 0}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);direction:ltr}
+details{border-top:1px solid var(--border);margin-top:11px;padding-top:9px}summary{color:var(--blue)}details label{display:block;margin:10px 0 4px}
+#coords{direction:ltr;text-align:center;font:12px/2 monospace;color:var(--dim)}
+.site{padding:10px 0;border-bottom:1px solid var(--border)}.site:last-child{border:0;padding-bottom:0}
+.badge{display:inline-grid;place-items:center;min-width:23px;background:var(--lime);color:#172924;border-radius:6px;margin-left:4px;font-weight:bold}
+.track{height:5px;background:#2c4354;border-radius:4px;overflow:hidden;margin:6px 0}.track i{display:block;background:var(--lime);height:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 0}.stats>div{padding:0 15px;border-left:1px solid var(--border)}.stats>div:last-child{border:0}
+.stats strong{display:block;font: bold 23px/1.5 Tahoma,Arial,sans-serif}.stats span{color:var(--dim);font-size:12px}
+#geo{width:100%;height:clamp(340px,46vh,565px);display:block;background:#0d1b27;touch-action:none;cursor:grab;direction:ltr}
+#geo:active{cursor:grabbing}.toolbar{padding:9px 13px}.toolbar button{min-width:32px;padding:3px 8px}
+.legend{display:flex;gap:6px 15px;align-items:center;flex-wrap:wrap;padding:9px 13px;font-size:12px}
+.legend i{display:inline-block;width:11px;height:4px;vertical-align:middle;border-radius:2px;margin-left:4px}
+.legend label{white-space:nowrap}.legend input{vertical-align:middle}
+#plot{width:100%;height:68px;display:block;direction:ltr}.timeline{display:grid;grid-template-columns:auto minmax(50px,1fr) 55px auto;align-items:center;gap:10px;direction:ltr}.timeline button{padding:4px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.scroll{overflow:auto;max-height:430px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}th{background:#203545;position:sticky;top:0;color:var(--dim)}td button{padding:2px 6px}
+.note{padding:10px 13px;background:#1f303e;color:#cadde4;border-right:3px solid var(--yellow);border-radius:6px;font-size:12px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#07141af2;padding:7px 11px;border:1px solid #47606a;border-radius:8px;max-width:280px;font-size:12px}
+#method p{margin:9px 0;color:#ccdae2}#method a{color:var(--blue)}.sub{margin:6px 0}.sep{border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+@media(min-width:1450px){.wrap{grid-template-columns:340px minmax(0,1fr)}}
+@media(max-width:1020px){.wrap{grid-template-columns:264px minmax(0,1fr);padding:8px;gap:8px}.stats>div{padding:0 8px}.stats strong{font-size:19px}.stats span{font-size:11px}.pad{padding:11px}#geo{height:340px}}
+@media(max-width:780px){.wrap{display:flex;flex-direction:column}.stack,aside{width:100%}aside.stack{display:contents}#params{width:100%;order:0}#sites{width:100%;order:2}#main{order:1;display:contents}#results,#playback,#mapbox,#metrics{width:100%;order:1}#results{order:3}#method{width:100%;order:4}.stats{grid-template-columns:1fr 1fr;gap:8px 0}.stats>div:nth-child(2){border:0}#geo{height:290px}.key{margin-top:6px}.slidergrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.slidergrid>div:last-child{grid-column:span 2}.toolbar{padding:8px}.legend{gap:4px 9px}#coords{display:none}}
+a{color:var(--blue)}.mast{padding:16px max(16px,calc((100% - 1520px)/2));background:#152431;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.badge{margin-right:6px}.mast strong{font:700 clamp(17px,2vw,24px)/1.3 Arial}.mast small{display:block;color:var(--lime);font:600 10px/2 Arial;letter-spacing:1.6px}.mast a{display:inline-block;margin-right:14px;text-decoration:none}.mast a:hover{text-decoration:underline}.mast .lang{border:1px solid var(--lime);border-radius:8px;color:var(--lime);padding:4px 12px}.stats>div{border-left:0;border-right:1px solid var(--border)}.row h2{line-height:1.4}body{font-family:Arial,sans-serif}.legend{flex-wrap:wrap}select{max-width:100%}#params,.stack,.panel{min-width:0}#event{font-size:12px}button{white-space:nowrap}nav{display:flex;align-items:center;flex-wrap:wrap}</style></head>
+<body><header class="mast"><div><small>EARTHQUAKE SIMULATOR · FIRST 12 HOURS</small><strong>Tehran Metro Emergency Logistics</strong></div><nav><a href="#results">Reports</a><a href="https://github.com/pardisrn/Tehran-metro-emergency-logistics">GitHub</a><a class="lang" lang="fa" href="https://pardisrn.github.io/Tehran-metro-emergency-logistics/simulator/">فارسی</a></nav></header>
+<div class="wrap">
+<aside class="stack">
+<div class="panel pad" id="params">
+<div class="row"><h2>Earthquake settings</h2><button id="reset">Reset</button></div>
+<select id="event" aria-label="Earthquake scenario"></select>
+<div class="slidergrid">
+<div><label class="row key" for="mw">Moment magnitude <bdi id="mout"></bdi></label><input id="mw" type="range" min="5" max="7.5" step=".1"></div>
+<div><label class="row key" for="depth">Focal depth <bdi id="hout"></bdi></label><input id="depth" type="range" min="5" max="20" step="1"></div>
+<div><label class="row key" for="position">Epicentre along fault <bdi id="pout"></bdi></label><input id="position" type="range" min="0" max="100" step="1">
+<div class="ticks"><span>West</span><span>Centre</span><span>East</span></div></div></div>
+<div id="coords"></div>
+<details><summary>Coverage, capacity and soil</summary>
+<label for="layout">Demand layout for 294 kits</label><select id="layout"><option value="original">7 demand points × 42</option><option value="line">14 equal fault segments × 21</option></select>
+<label for="radius">Coverage and allocation radius</label><select id="radius"><option value="8">8 km</option><option value="10">10 km</option><option value="12">12 km</option><option value="15">15 km</option></select>
+<label for="proxy">Capacity when bed counts are missing</label><select id="proxy"><option value="0">Exclude these sites</option><option value="50">Assume 50 kits</option><option value="100">Assume 100 kits</option><option value="150">Assume 150 kits</option></select>
+<label for="vs">Shear wave velocity (Vs30)</label><select id="vs"><option value="360">360 m/s</option><option value="550">550 m/s</option><option value="750">750 m/s</option></select>
+<label for="limit">Hospital exclusion threshold (PGA)</label><select id="limit"><option value=".4">0.40 g</option><option value=".55">0.55 g</option><option value=".7">0.70 g</option></select>
+</details>
+<div class="sep dim"><span class="hot">Research scenario · assumed thresholds</span><br>Selected hospitals must be at least <b class="ok">10 km</b> apart in every scenario.</div>
+</div>
+<div id="sites" class="panel pad"></div>
+</aside>
+<div id="main" class="stack">
+<div id="metrics" class="panel stats" aria-live="polite"></div>
+<div class="panel" id="mapbox">
+<div class="row toolbar"><h2>North Tehran Fault coverage</h2><div class="row"><button id="minus" aria-label="Zoom out">−</button><button id="home">Fit fault</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<svg id="geo" role="img" aria-label="Fault, metro lines and selected hospitals" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="legend"><span><i style="background:#c0f1a0"></i>Covered fault</span><span><i style="background:#ff9179"></i>Uncovered</span><span style="color:#ffb564">◎ Epicentre</span><span style="color:#ffdc89">◆ Demand</span><span class="cold">━ Metro</span><span class="hot">× Disruption</span></div>
+<div class="legend" style="border-top:1px solid var(--border)"><label><input type="checkbox" id="rings" checked>Service radius</label><label><input id="roads" type="checkbox" checked>Supply routes</label><label><input id="other" type="checkbox">Other hospitals</label><label><input id="links" type="checkbox">Allocations</label><label><input id="shaking" type="checkbox">Ground shaking</label></div>
+</div>
+<div class="panel pad" id="playback">
+<div class="row"><h2>Shortfall at selected time</h2><span id="current"></span></div>
+<svg id="plot" viewBox="0 0 960 70" preserveAspectRatio="none" aria-label="Shortfall in 30-minute intervals"></svg>
+<div class="timeline"><button id="play" class="accent">Play</button><input id="time" type="range" min="0" max="720" step="30" value="240" aria-label="Minutes since earthquake"><b id="clock"></b><button id="restart">Restart</button></div>
+<div class="row sub dim" id="summary"></div>
+</div>
+<div class="panel pad" id="results">
+<div class="row"><h2>Scenario report</h2><div><button id="csv">Download CSV</button> <button id="json">Full results JSON</button></div></div>
+<div style="height:12px"></div><div class="tabs" id="nav"></div><div id="grid"></div>
+</div>
+<div class="panel pad" id="method">
+<div class="note">For academic use only. This simulation cannot establish hospital availability, actual capacity, structural safety or rail access after an earthquake.</div>
+<details><summary>Methods and limitations</summary>
+<p>The epicentre follows the ME_IR108 fault trace. Median peak ground acceleration (PGA, in g) uses the hypocentral distance model of Akkar et al. (2014), a 60° rake and uniform soil. A point source is a simplification, especially near large ruptures.</p>
+<p>Hospitals must be 3–10 km from the fault, within 5 km of a hub and reachable by rail from a depot with an initial connection of up to 2 km. Site spacing uses the WGS84 ellipsoid. Specialist hospitals may receive the same kits. Patient transfers are outside the model.</p>
+<p>Baseline capacity is 21% of reported beds rounded down, or the selected proxy. At 50%, 75% and 100% of the exclusion threshold, capacity falls to 75%, 50% and zero. These thresholds are scenario assumptions, not locally calibrated estimates.</p>
+<p>Among all sets meeting the spacing constraint, maximum flow determines the largest possible allocation. Fault coverage is the next objective. Distance, shaking and travel time break ties. Each active site receives at least one allocated kit. Coverage is sampled every 200 m along the fault and does not guarantee delivery.</p>
+<p>Closure thresholds are 0.45 g for hubs, 0.50 g for rail segments (maximum at either end or midpoint) and 0.55 g for stations and depots. Reopening takes 60–240 minutes. Dispatch uses 30-minute intervals and a limit of 30 kits per hub per interval. Motorcycle availability is unconstrained. The earliest-arrival rule does not guarantee an optimal schedule.</p>
+<p>Each hospital starts with up to eight kits. Shortfall includes unmet local demand and unassigned demand accrued so far. Motorcycle paths are drawn as straight lines with a detour factor applied to travel time.</p>
+</details><div class="dim sub">Project data · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM Global Active Faults Database</a></div>
+</div>
+</div></div><div hidden id="tip"></div>
+<script>
+const DATA={"nodes":{"S001":{"id":"S001","name":"Azadegan","lon":51.335247,"lat":35.627521},"S002":{"id":"S002","name":"Ahang","lon":51.47217,"lat":35.669234},"S003":{"id":"S003","name":"Ayatollah Kashani","lon":51.300896,"lat":35.741481},"S004":{"id":"S004","name":"Ayatollah Taleghani","lon":51.425516,"lat":35.70713},"S005":{"id":"S005","name":"Ebn-e Sina","lon":51.456798,"lat":35.690472},"S006":{"id":"S006","name":"Eram-e Sabz","lon":51.302042,"lat":35.717558},"S007":{"id":"S007","name":"Aghdasiyeh","lon":51.484602,"lat":35.800602},"S008":{"id":"S008","name":"Emam Hossein","lon":51.4458,"lat":35.702403},"S009":{"id":"S009","name":"Emam Khomeini","lon":51.420768,"lat":35.685875},"S010":{"id":"S010","name":"Amir Kabir","lon":51.446869,"lat":35.68256},"S011":{"id":"S011","name":"Borj-e Milad-e Tehran","lon":51.378574,"lat":35.747342},"S012":{"id":"S012","name":"Basij","lon":51.490029,"lat":35.666502},"S013":{"id":"S013","name":"Be'sat","lon":51.444589,"lat":35.644838},"S014":{"id":"S014","name":"Bahar Shiraz","lon":51.439808,"lat":35.715675},"S015":{"id":"S015","name":"Baharestan","lon":51.433166,"lat":35.692332},"S016":{"id":"S016","name":"Boostan-e Goftegou","lon":51.383031,"lat":35.731961},"S017":{"id":"S017","name":"Bimeh","lon":51.322206,"lat":35.699508},"S018":{"id":"S018","name":"Teatr-e Shahr","lon":51.405269,"lat":35.701255},"S019":{"id":"S019","name":"Tajrish","lon":51.43365,"lat":35.804694},"S020":{"id":"S020","name":"Tehranpars","lon":51.53184,"lat":35.730878},"S021":{"id":"S021","name":"Janbazan","lon":51.484123,"lat":35.73325},"S022":{"id":"S022","name":"Javanmard-e Ghassab","lon":51.419467,"lat":35.610049},"S023":{"id":"S023","name":"Haram-e Motahar-e Imam Khomeini","lon":51.373027,"lat":35.545089},"S024":{"id":"S024","name":"Hassan Abad","lon":51.410178,"lat":35.686131},"S025":{"id":"S025","name":"Hossein Abad","lon":51.478723,"lat":35.778933},"S026":{"id":"S026","name":"Khajeh Abdollah-e Ansari","lon":51.462112,"lat":35.743465},"S027":{"id":"S027","name":"Khayyam","lon":51.416627,"lat":35.673166},"S028":{"id":"S028","name":"Daneshgah-e Emam Ali","lon":51.399075,"lat":35.687428},"S029":{"id":"S029","name":"Daneshgah-e Tarbiat Modarres","lon":51.381317,"lat":35.724893},"S030":{"id":"S030","name":"Daneshgah-e Sharif","lon":51.354147,"lat":35.705741},"S031":{"id":"S031","name":"Daneshgah-e Elm-o San'at","lon":51.504981,"lat":35.734448},"S032":{"id":"S032","name":"Darvazeh Dowlat","lon":51.426021,"lat":35.701578},"S033":{"id":"S033","name":"Darvazeh Shemiran","lon":51.43728,"lat":35.698997},"S034":{"id":"S034","name":"Doctor Habib-o-llah","lon":51.356037,"lat":35.700303},"S035":{"id":"S035","name":"Doctor Shari'ati","lon":51.444076,"lat":35.763018},"S036":{"id":"S036","name":"Rahahan","lon":51.397728,"lat":35.659503},"S037":{"id":"S037","name":"Roudaki","lon":51.379519,"lat":35.687755},"S038":{"id":"S038","name":"Zamzam","lon":51.373582,"lat":35.652585},"S039":{"id":"S039","name":"Sabalan","lon":51.464412,"lat":35.718364},"S040":{"id":"S040","name":"Sarbaz-e Vatan","lon":51.442998,"lat":35.709061},"S041":{"id":"S041","name":"Sarsabz","lon":51.494799,"lat":35.735739},"S042":{"id":"S042","name":"Sa'di","lon":51.42444,"lat":35.693331},"S043":{"id":"S043","name":"Sohrevardi","lon":51.436764,"lat":35.731181},"S044":{"id":"S044","name":"Shademan","lon":51.364762,"lat":35.700415},"S045":{"id":"S045","name":"Shahed - Bagher Shahr","lon":51.38277,"lat":35.547357},"S046":{"id":"S046","name":"Shohada-ye Dowlat Abad","lon":51.464143,"lat":35.618816},"S047":{"id":"S047","name":"Shohada-ye Haftom-e Tir","lon":51.426094,"lat":35.715564},"S048":{"id":"S048","name":"Shohada-ye Hefdah-e Shahrivar","lon":51.44578,"lat":35.668476},"S049":{"id":"S049","name":"Shohada-ye Kan","lon":51.283926,"lat":35.763207},"S050":{"id":"S050","name":"Shahr-e Aftab","lon":51.349322,"lat":35.539708},"S051":{"id":"S051","name":"Shahr-e Ziba","lon":51.294795,"lat":35.7457},"S052":{"id":"S052","name":"Shahran","lon":51.287452,"lat":35.753967},"S053":{"id":"S053","name":"Shahr-e Rey","lon":51.422298,"lat":35.594939},"S054":{"id":"S054","name":"Shahrak-e Azmayesh","lon":51.370545,"lat":35.731696},"S055":{"id":"S055","name":"Sharak-e Ekbatan","lon":51.307675,"lat":35.705527},"S056":{"id":"S056","name":"Shahrak-e Shariati","lon":51.368515,"lat":35.644231},"S057":{"id":"S057","name":"Shahid Arman Aliverdi","lon":51.279002,"lat":35.770552},"S058":{"id":"S058","name":"Shahid Ashrafi Esfahani","lon":51.33107,"lat":35.736261},"S059":{"id":"S059","name":"Shahid Bokharaei","lon":51.414778,"lat":35.640771},"S060":{"id":"S060","name":"Shahid Beheshti","lon":51.427083,"lat":35.730611},"S061":{"id":"S061","name":"Shahid Haghani","lon":51.426091,"lat":35.756706},"S062":{"id":"S062","name":"Shahid Dadman","lon":51.366494,"lat":35.76711},"S063":{"id":"S063","name":"Shahid Rezaei","lon":51.444605,"lat":35.651796},"S064":{"id":"S064","name":"Shahid Zeyn-e-ddin","lon":51.465864,"lat":35.760621},"S065":{"id":"S065","name":"Shahid Sattari","lon":51.31996,"lat":35.736903},"S066":{"id":"S066","name":"Shahid Sadr","lon":51.436003,"lat":35.785111},"S067":{"id":"S067","name":"Shahid Sayyad-e Shirazi","lon":51.458379,"lat":35.735559},"S068":{"id":"S068","name":"Shahid Ghodousi","lon":51.444788,"lat":35.73134},"S069":{"id":"S069","name":"Shahid Mahallati","lon":51.508168,"lat":35.797803},"S070":{"id":"S070","name":"Shahid Madani","lon":51.452932,"lat":35.709065},"S071":{"id":"S071","name":"Shahid Mofatteh","lon":51.427778,"lat":35.724438},"S072":{"id":"S072","name":"Shahid Navvab-e Safavi","lon":51.378783,"lat":35.694923},"S073":{"id":"S073","name":"Shahid Hemmat","lon":51.426298,"lat":35.748886},"S074":{"id":"S074","name":"Shahid Kolahdouz","lon":51.499793,"lat":35.698613},"S075":{"id":"S075","name":"Shahidan-e Bagheri","lon":51.516839,"lat":35.732881},"S076":{"id":"S076","name":"Shoush","lon":51.414241,"lat":35.657424},"S077":{"id":"S077","name":"Sadeghiyeh","lon":51.331163,"lat":35.71785},"S078":{"id":"S078","name":"Tarasht","lon":51.343557,"lat":35.716058},"S079":{"id":"S079","name":"Abdol Abad","lon":51.359937,"lat":35.638379},"S080":{"id":"S080","name":"Allameh Ja'fari","lon":51.307179,"lat":35.730961},"S081":{"id":"S081","name":"Ali Abad","lon":51.415707,"lat":35.629638},"S082":{"id":"S082","name":"Fadak","lon":51.475661,"lat":35.726592},"S083":{"id":"S083","name":"Ferdowsi","lon":51.419122,"lat":35.701531},"S084":{"id":"S084","name":"Farhangsara","lon":51.547049,"lat":35.729825},"S085":{"id":"S085","name":"Mehrabad Airport Terminals 1 & 2","lon":51.325104,"lat":35.69316},"S086":{"id":"S086","name":"Mehrabad Airport Terminals 4 & 6","lon":51.330449,"lat":35.689064},"S087":{"id":"S087","name":"Ghaem","lon":51.520807,"lat":35.798873},"S088":{"id":"S088","name":"Gholhak","lon":51.438097,"lat":35.772702},"S089":{"id":"S089","name":"Gheytariyeh","lon":51.435061,"lat":35.793418},"S090":{"id":"S090","name":"Modafean-e Salamat","lon":51.377666,"lat":35.706138},"S091":{"id":"S091","name":"Marzdaran","lon":51.359473,"lat":35.734425},"S092":{"id":"S092","name":"Maryam-e Moghaddas","lon":51.414438,"lat":35.715194},"S093":{"id":"S093","name":"Mosalla-ye Emam Khomeini","lon":51.427662,"lat":35.740335},"S094":{"id":"S094","name":"Mellat","lon":51.426749,"lat":35.688355},"S095":{"id":"S095","name":"Moniriyeh","lon":51.401628,"lat":35.681142},"S096":{"id":"S096","name":"Mahdiyeh","lon":51.399372,"lat":35.667166},"S097":{"id":"S097","name":"Mowlavi","lon":51.428823,"lat":35.669239},"S098":{"id":"S098","name":"Meydan-e Azadi","lon":51.332833,"lat":35.699903},"S099":{"id":"S099","name":"Meydan-e Enghelab-e Eslami","lon":51.392437,"lat":35.701176},"S100":{"id":"S100","name":"Meydan-e Jahad","lon":51.408448,"lat":35.720561},"S101":{"id":"S101","name":"Meydan-e Horr","lon":51.388346,"lat":35.690813},"S102":{"id":"S102","name":"Meydan-e Hazrat-e Vali-e Asr","lon":51.407,"lat":35.711565},"S103":{"id":"S103","name":"Meydan-e Khorasan","lon":51.445612,"lat":35.665394},"S104":{"id":"S104","name":"Meydan-e Shohada","lon":51.44742,"lat":35.690092},"S105":{"id":"S105","name":"Meydan-e San'at","lon":51.36798,"lat":35.75441},"S106":{"id":"S106","name":"Meydan-e Ghiyam","lon":51.436503,"lat":35.669695},"S107":{"id":"S107","name":"Meydan-e Mohammadiyeh","lon":51.415856,"lat":35.66771},"S108":{"id":"S108","name":"Meydan-e Heravi","lon":51.473187,"lat":35.772078},"S109":{"id":"S109","name":"Meydan-e Ketab","lon":51.355811,"lat":35.777294},"S110":{"id":"S110","name":"Mirdamad","lon":51.433817,"lat":35.759985},"S111":{"id":"S111","name":"Mirza-ye Shirazi","lon":51.417234,"lat":35.728017},"S112":{"id":"S112","name":"Nabard","lon":51.477342,"lat":35.691618},"S113":{"id":"S113","name":"Ne'mat Abad","lon":51.347246,"lat":35.633768},"S114":{"id":"S114","name":"Nobonyad","lon":51.479435,"lat":35.790306},"S115":{"id":"S115","name":"Nirou Havayi","lon":51.488113,"lat":35.692777},"S116":{"id":"S116","name":"Helal Ahmar","lon":51.387114,"lat":35.667766},"S117":{"id":"S117","name":"Varzeshgah-e Takhti","lon":51.510648,"lat":35.664581},"S118":{"id":"S118","name":"Palayeshgah","lon":51.399368,"lat":35.55994},"S119":{"id":"S119","name":"Panzdah-e Khordad","lon":51.417304,"lat":35.678294},"S120":{"id":"S120","name":"Payaneh Jonoub","lon":51.416286,"lat":35.650895},"S121":{"id":"S121","name":"Pirouzi","lon":51.467862,"lat":35.691002},"S122":{"id":"S122","name":"Chehel Tan-e Doulab","lon":51.462471,"lat":35.668036},"S123":{"id":"S123","name":"Chitgar","lon":51.243865,"lat":35.716956},"S124":{"id":"S124","name":"Karegar","lon":51.389558,"lat":35.714953},"S125":{"id":"S125","name":"Komeyl","lon":51.380066,"lat":35.681339},"S126":{"id":"S126","name":"Kahrizak","lon":51.369184,"lat":35.521765},"S127":{"id":"S127","name":"Kiyan Shahr","lon":51.448642,"lat":35.633039},"S128":{"id":"S128","name":"Yadegar-e Emam","lon":51.346052,"lat":35.734774},"H001":{"id":"H001","name":"Taleqani Hospital","lon":51.401838,"lat":35.799545,"beds":455.0,"fault":1.803},"H002":{"id":"H002","name":"Kashani Hospital","lon":51.420744,"lat":35.640008,"fault":19.381},"H003":{"id":"H003","name":"Alghadir Hospital","lon":51.500163,"lat":35.746311,"fault":8.129},"H004":{"id":"H004","name":"Imam Hussein Hospital","lon":51.452074,"lat":35.706245,"fault":12.641},"H005":{"id":"H005","name":"Emam Reza Hospital, 501 Army","lon":51.382791,"lat":35.717236,"fault":10.237},"H006":{"id":"H006","name":"AmirA'lam Hospital","lon":51.425249,"lat":35.699892,"fault":13.038},"H007":{"id":"H007","name":"Besat Air Force","lon":51.497464,"lat":35.680324,"fault":15.45},"H008":{"id":"H008","name":"Baqiyatallah","lon":51.395202,"lat":35.755956,"beds":642.0,"fault":6.346},"H009":{"id":"H009","name":"Baharloo","lon":51.393747,"lat":35.660825,"fault":16.547},"H010":{"id":"H010","name":"Bu Ali","lon":51.456271,"lat":35.702496,"fault":13.051},"H011":{"id":"H011","name":"Tehranpars Hospital","lon":51.53309,"lat":35.742468,"fault":8.506},"H012":{"id":"H012","name":"Khatamal Anbia Hospital","lon":51.407904,"lat":35.770294,"beds":480.0,"fault":5.083},"H013":{"id":"H013","name":"Shariati Hospital","lon":51.386548,"lat":35.721379,"fault":9.874},"H014":{"id":"H014","name":"Rasule Akram Hospital","lon":51.370423,"lat":35.719341,"fault":9.738},"H015":{"id":"H015","name":"Sina Hospital","lon":51.412935,"lat":35.687057,"fault":14.148},"H016":{"id":"H016","name":"Shafa Yahyaiyan Hospital","lon":51.43783,"lat":35.691738,"fault":14.192},"H017":{"id":"H017","name":"Shohadaye Tajrish Hospital","lon":51.432562,"lat":35.806419,"beds":821.0,"fault":1.56},"H018":{"id":"H018","name":"Shohada-ye Haft-e Tir","lon":51.418652,"lat":35.592526,"fault":24.443},"H019":{"id":"H019","name":"Shohada-ye Gomnam","lon":51.449805,"lat":35.663089,"fault":17.431},"H020":{"id":"H020","name":"Shohada-ye Yaftabad","lon":51.310445,"lat":35.643896,"fault":16.161},"H021":{"id":"H021","name":"Bahonar Hospital","lon":51.4647,"lat":35.813319,"beds":null,"fault":0.749},"H022":{"id":"H022","name":"Shahid Dr. Lavasani Hospital","lon":51.604037,"lat":35.71915,"fault":10.83},"H023":{"id":"H023","name":"Labafi Nezhad Hospital","lon":51.46272,"lat":35.76747,"beds":236.0,"fault":5.836},"H024":{"id":"H024","name":"Modarres Hospital","lon":51.372121,"lat":35.787746,"beds":284.0,"fault":2.418},"H025":{"id":"H025","name":"Chamran Hospital","lon":51.48743,"lat":35.793915,"beds":400.0,"fault":2.868},"H026":{"id":"H026","name":"Farhikhtegan Hospital","lon":51.317222,"lat":35.779207,"beds":260.0,"fault":2.123},"H027":{"id":"H027","name":"Fayyaz Bakhsh","lon":51.261675,"lat":35.675746,"fault":11.364},"H028":{"id":"H028","name":"Firuz Abadi Hospital","lon":51.436055,"lat":35.594577,"fault":24.606},"H029":{"id":"H029","name":"Firoozgar Hospital","lon":51.409942,"lat":35.709406,"fault":11.678},"H030":{"id":"H030","name":"Tehran Heart Hospital","lon":51.387814,"lat":35.720459,"fault":10.001},"H031":{"id":"H031","name":"Rajayi Heart Hospital","lon":51.410554,"lat":35.774262,"beds":615.0,"fault":4.714},"H032":{"id":"H032","name":"Loghman Hakim Hospital","lon":51.388148,"lat":35.680057,"fault":14.355},"H033":{"id":"H033","name":"Children Hospital","lon":51.382426,"lat":35.706172,"fault":11.419},"H034":{"id":"H034","name":"Masih Daneshvari","lon":51.496711,"lat":35.815834,"beds":333.0,"fault":0.424},"H035":{"id":"H035","name":"Mahdieh Hospital","lon":51.43458,"lat":35.652082,"fault":18.387},"H036":{"id":"H036","name":"Milad Hospital","lon":51.380967,"lat":35.745318,"beds":1000.0,"fault":7.176},"H037":{"id":"H037","name":"Mahdi Smart","lon":51.378896,"lat":35.709273,"fault":11.008},"H038":{"id":"H038","name":"Ziyaiyan Hospital","lon":51.359121,"lat":35.657495,"fault":16.141},"H039":{"id":"H039","name":"Aliasqar Children Hospital","lon":51.425992,"lat":35.767391,"beds":null,"fault":5.793},"H040":{"id":"H040","name":"Hakim Children's","lon":51.322726,"lat":35.633519,"fault":17.645},"H041":{"id":"H041","name":"Mofid Children's","lon":51.446271,"lat":35.758445,"beds":311.0,"fault":6.861},"H042":{"id":"H042","name":"Yas Medical Complex","lon":51.414893,"lat":35.718016,"fault":10.861},"H043":{"id":"H043","name":"Emam Khomeini Hospital","lon":51.380694,"lat":35.707827,"fault":11.203},"H044":{"id":"H044","name":"Shahram Hospital","lon":51.406464,"lat":35.720667,"fault":10.39},"H045":{"id":"H045","name":"Erfan Niyayesh Hospital","lon":51.315622,"lat":35.765583,"fault":3.526},"H046":{"id":"H046","name":"Aban Hospital","lon":51.412495,"lat":35.711605,"fault":11.497},"H047":{"id":"H047","name":"Atiyeh Hospital","lon":51.361549,"lat":35.765335,"fault":4.595},"H048":{"id":"H048","name":"Arad","lon":51.429885,"lat":35.705421,"fault":12.546},"H049":{"id":"H049","name":"Arman Hospital","lon":51.396418,"lat":35.771181,"fault":4.735},"H050":{"id":"H050","name":"Aria Hospital","lon":51.397701,"lat":35.708595,"fault":11.495},"H051":{"id":"H051","name":"Azadi Hospital","lon":51.356926,"lat":35.697085,"fault":11.834},"H052":{"id":"H052","name":"Asia Hospital","lon":51.418325,"lat":35.729617,"fault":9.688},"H053":{"id":"H053","name":"Ashrafi Esfehani Hospital","lon":51.427752,"lat":35.668387,"fault":16.483},"H054":{"id":"H054","name":"Ebnesina Hospital","lon":51.332527,"lat":35.722406,"fault":8.553},"H055":{"id":"H055","name":"Akhtar Hospital","lon":51.431696,"lat":35.789136,"fault":3.478},"H056":{"id":"H056","name":"Eghbal Hospital","lon":51.375831,"lat":35.695818,"fault":12.388},"H057":{"id":"H057","name":"Alborz Hospital","lon":51.400056,"lat":35.702623,"fault":12.19},"H058":{"id":"H058","name":"Emam Sajjade Naja Hospital","lon":51.431279,"lat":35.711854,"fault":11.884},"H059":{"id":"H059","name":"Omid Hospital","lon":51.316136,"lat":35.765581,"fault":3.54},"H060":{"id":"H060","name":"Amir al-Momenin","lon":51.39399,"lat":35.642532,"fault":18.52},"H061":{"id":"H061","name":"Ansari Hospital","lon":51.488462,"lat":35.721006,"fault":10.952},"H062":{"id":"H062","name":"Akbarabadi Hospital","lon":51.426622,"lat":35.668227,"fault":16.475},"H063":{"id":"H063","name":"Iranshahr","lon":51.433088,"lat":35.709089,"fault":12.221},"H064":{"id":"H064","name":"Iran mehr","lon":51.442304,"lat":35.767711,"fault":5.839},"H065":{"id":"H065","name":"Iranian Hospital","lon":51.263016,"lat":35.747918,"fault":3.857},"H066":{"id":"H066","name":"Babak Hospital","lon":51.36639,"lat":35.695445,"fault":12.219},"H067":{"id":"H067","name":"Bazarganan Hospital","lon":51.439332,"lat":35.674935,"fault":16.033},"H068":{"id":"H068","name":"Bank Melli Hospital","lon":51.417772,"lat":35.693194,"fault":13.594},"H069":{"id":"H069","name":"Baher","lon":51.405903,"lat":35.692104,"fault":13.45},"H070":{"id":"H070","name":"barekat hospital","lon":51.247122,"lat":35.724479,"fault":5.801},"H071":{"id":"H071","name":"Bahman Hospital","lon":51.3806,"lat":35.765688,"fault":4.977},"H072":{"id":"H072","name":"East Tehran Special Diseases","lon":51.508543,"lat":35.628221,"fault":21.212},"H073":{"id":"H073","name":"Ta'min Ejtemae'i Hospital","lon":51.306961,"lat":35.604491,"fault":20.116},"H074":{"id":"H074","name":"Trita","lon":51.224333,"lat":35.757625,"fault":1.843},"H075":{"id":"H075","name":"Tandis","lon":51.421604,"lat":35.774519,"fault":4.93},"H076":{"id":"H076","name":"Tehran","lon":51.41955,"lat":35.717771,"fault":10.989},"H077":{"id":"H077","name":"Tehran Clinic Hospital","lon":51.418137,"lat":35.725842,"fault":10.09},"H078":{"id":"H078","name":"Tus Hospital","lon":51.414706,"lat":35.724562,"fault":10.152},"H079":{"id":"H079","name":"Jame Banovan Arash","lon":51.520842,"lat":35.733461,"fault":9.523},"H080":{"id":"H080","name":"Jorjani Hospital","lon":51.455048,"lat":35.704989,"fault":12.776},"H081":{"id":"H081","name":"Jam Hospital","lon":51.42293,"lat":35.722921,"fault":10.51},"H082":{"id":"H082","name":"Army Family Hospital","lon":51.442302,"lat":35.713511,"fault":11.85},"H083":{"id":"H083","name":"Imam Ali Charity","lon":51.263351,"lat":35.657872,"fault":13.332},"H084":{"id":"H084","name":"sediqhe zahra clinic","lon":51.45672,"lat":35.623608,"fault":21.799},"H085":{"id":"H085","name":"Dadgostari","lon":51.417374,"lat":35.700377,"fault":12.813},"H086":{"id":"H086","name":"Dr.Sepir hospital","lon":51.431058,"lat":35.678601,"fault":15.457},"H087":{"id":"H087","name":"Moayeri Hospital","lon":51.436484,"lat":35.692917,"fault":14.036},"H088":{"id":"H088","name":"Dey General Hospital","lon":51.411047,"lat":35.747894,"fault":7.562},"H089":{"id":"H089","name":"Resalat Hospital","lon":51.449037,"lat":35.742266,"fault":8.651},"H090":{"id":"H090","name":"Sasan Hospital","lon":51.40284,"lat":35.710926,"fault":11.358},"H091":{"id":"H091","name":"Salamat Farda Hospital","lon":51.327561,"lat":35.743626,"fault":6.171},"H092":{"id":"H092","name":"Sevom-e-Shaban Hospital","lon":51.440737,"lat":35.672146,"fault":16.364},"H093":{"id":"H093","name":"seyedolshohada hospital","lon":51.416514,"lat":35.677452,"fault":15.26},"H094":{"id":"H094","name":"Oil Company","lon":51.413103,"lat":35.690914,"fault":13.737},"H095":{"id":"H095","name":"Shariat Razavi","lon":51.328749,"lat":35.675514,"fault":13.428},"H096":{"id":"H096","name":"Shahriyar Hospital","lon":51.366627,"lat":35.699129,"fault":11.828},"H097":{"id":"H097","name":"Shahid Sani Khani","lon":51.241152,"lat":35.694886,"fault":8.95},"H098":{"id":"H098","name":"Sadr (Behafarin) Hospital","lon":51.410681,"lat":35.708641,"fault":11.776},"H099":{"id":"H099","name":"Torfeh","lon":51.434576,"lat":35.695947,"fault":13.668},"H100":{"id":"H100","name":"Erfan Hospital","lon":51.365452,"lat":35.776119,"fault":3.521},"H101":{"id":"H101","name":"Iran Neurology Sciences Hospital","lon":51.210223,"lat":35.762517,"fault":1.117},"H102":{"id":"H102","name":"Eyvazzadeh (Sorena)","lon":51.406651,"lat":35.692048,"fault":13.472},"H103":{"id":"H103","name":"Ghiasi","lon":51.340558,"lat":35.655568,"fault":15.855},"H104":{"id":"H104","name":"Farabi Hospital","lon":51.393289,"lat":35.672557,"fault":15.275},"H105":{"id":"H105","name":"Fajr Hospital","lon":51.465289,"lat":35.693097,"fault":14.081},"H106":{"id":"H106","name":"Farmaniye Hospital","lon":51.472723,"lat":35.79893,"fault":2.333},"H107":{"id":"H107","name":"Sarem Hospital","lon":51.311197,"lat":35.714629,"fault":8.815},"H108":{"id":"H108","name":"Adl","lon":51.378527,"lat":35.792034,"fault":2.097},"H109":{"id":"H109","name":"Mahak","lon":51.504453,"lat":35.811311,"fault":0.914},"H110":{"id":"H110","name":"Nikan West & Aftab Eye","lon":51.270389,"lat":35.757107,"fault":3.161},"H111":{"id":"H111","name":"Golestan Navy","lon":51.472302,"lat":35.772451,"fault":5.27},"H112":{"id":"H112","name":"Jamaran Heart Hospital","lon":51.458265,"lat":35.817417,"fault":0.304},"H113":{"id":"H113","name":"Ghamar Bani Hashem","lon":51.455846,"lat":35.741535,"fault":8.722},"H114":{"id":"H114","name":"Laleh Hospital","lon":51.360379,"lat":35.752498,"fault":5.95},"H115":{"id":"H115","name":"Lolagar Hospital","lon":51.373009,"lat":35.694545,"fault":12.462},"H116":{"id":"H116","name":"Madaran","lon":51.433737,"lat":35.730089,"fault":9.976},"H117":{"id":"H117","name":"Mohebbe Kowsar Hospital","lon":51.408965,"lat":35.730448,"fault":9.393},"H118":{"id":"H118","name":"Mada'en Hospital","lon":51.403465,"lat":35.699127,"fault":12.641},"H119":{"id":"H119","name":"Mardom Hospital","lon":51.457144,"lat":35.680368,"fault":15.504},"H120":{"id":"H120","name":"Marvasti Hospital","lon":51.411607,"lat":35.696972,"fault":13.052},"H121":{"id":"H121","name":"Mostafa Khomeyni Hospital","lon":51.401013,"lat":35.707969,"fault":11.636},"H122":{"id":"H122","name":"Mofarah Hospital","lon":51.396971,"lat":35.633736,"fault":19.532},"H123":{"id":"H123","name":"Mehr Hospital","lon":51.402512,"lat":35.715816,"fault":10.825},"H124":{"id":"H124","name":"Mehrad","lon":51.426137,"lat":35.726625,"fault":10.182},"H125":{"id":"H125","name":"Noor Afshar","lon":51.473343,"lat":35.819768,"fault":0.021},"H126":{"id":"H126","name":"Najmiye hospital","lon":51.4109,"lat":35.694386,"fault":13.315},"H127":{"id":"H127","name":"Nikan Hospital","lon":51.489587,"lat":35.799894,"fault":2.202},"H128":{"id":"H128","name":"Nikan Sepid","lon":51.594473,"lat":35.739186,"fault":8.655},"H129":{"id":"H129","name":"Hajar Hospital","lon":51.412354,"lat":35.727448,"fault":9.79},"H130":{"id":"H130","name":"Hashemi Rafsanjani Hospital","lon":51.393696,"lat":35.789785,"fault":2.673},"H131":{"id":"H131","name":"Hasheminejad","lon":51.410819,"lat":35.760978,"fault":6.149},"H132":{"id":"H132","name":"Hedayat","lon":51.449181,"lat":35.771403,"fault":5.42},"H133":{"id":"H133","name":"Pasargad Maternity Hospital","lon":51.432729,"lat":35.705859,"fault":12.561},"H134":{"id":"H134","name":"Valiasr","lon":51.421782,"lat":35.65607,"fault":17.676},"H135":{"id":"H135","name":"Valiasre Naja Hospital","lon":51.409593,"lat":35.768002,"fault":5.367},"H136":{"id":"H136","name":"Amin Sadeqiye Hospital","lon":51.398678,"lat":35.665074,"fault":16.198},"H137":{"id":"H137","name":"Parsian Hospital","lon":51.38269,"lat":35.784072,"fault":3.046},"H138":{"id":"H138","name":"Pasteur No","lon":51.417352,"lat":35.732029,"fault":9.407},"H139":{"id":"H139","name":"Payambaran Hospital","lon":51.327957,"lat":35.73464,"fault":7.134},"H140":{"id":"H140","name":"Kasra","lon":51.415331,"lat":35.739241,"fault":8.587},"H141":{"id":"H141","name":"Bahrami ‌ Children Hospital","lon":51.467424,"lat":35.710526,"fault":12.145},"H142":{"id":"H142","name":"Tehran Pediatrics Hospital","lon":51.40722,"lat":35.706262,"fault":11.956},"H143":{"id":"H143","name":"Children's Hospital","lon":51.382558,"lat":35.668559,"fault":15.468},"H144":{"id":"H144","name":"Kian Hospital","lon":51.441423,"lat":35.76733,"fault":5.882},"H145":{"id":"H145","name":"Yas-e Sepid Hospital","lon":51.397716,"lat":35.710395,"fault":11.302},"H146":{"id":"H146","name":"15 Khordad Hospital","lon":51.413179,"lat":35.712666,"fault":11.398},"H147":{"id":"H147","name":"Army 502 Hospital","lon":51.428878,"lat":35.708079,"fault":12.237},"H148":{"id":"H148","name":"Army 505 Hospital","lon":51.498994,"lat":35.811035,"fault":0.952},"H149":{"id":"H149","name":"Fatemeh Zahra Medical Complex","lon":51.426494,"lat":35.590786,"fault":24.803},"H150":{"id":"H150","name":"Fatemeh Plastic Surgery Centre","lon":51.408404,"lat":35.730662,"fault":9.357},"H151":{"id":"H151","name":"Shahid Shoorideh Medical Centre","lon":51.398615,"lat":35.690945,"fault":13.414},"C01":{"id":"C01","name":"Supply base C01","lon":51.191124,"lat":35.733636},"C02":{"id":"C02","name":"Supply base C02","lon":51.453902,"lat":35.578044},"C03":{"id":"C03","name":"Supply base C03","lon":51.488234,"lat":35.642879},"C04":{"id":"C04","name":"Supply base C04","lon":51.466398,"lat":35.654997},"C05":{"id":"C05","name":"Supply base C05","lon":51.546621,"lat":35.730028},"C06":{"id":"C06","name":"Supply base C06","lon":51.284971,"lat":35.757896},"C07":{"id":"C07","name":"Supply base C07","lon":51.2427,"lat":35.697482},"C08":{"id":"C08","name":"Supply base C08","lon":51.32172,"lat":35.707653},"C09":{"id":"C09","name":"Supply base C09","lon":51.462199,"lat":35.744556},"C10":{"id":"C10","name":"Supply base C10","lon":51.429559,"lat":35.631657},"C11":{"id":"C11","name":"Supply base C11","lon":51.297965,"lat":35.645535},"C12":{"id":"C12","name":"Supply base C12","lon":51.59475,"lat":35.738591},"C13":{"id":"C13","name":"Supply base C13","lon":51.454129,"lat":35.652587},"C14":{"id":"C14","name":"Supply base C14","lon":51.265111,"lat":35.702912},"C15":{"id":"C15","name":"Supply base C15","lon":51.391279,"lat":35.709652},"C16":{"id":"C16","name":"Supply base C16","lon":51.483437,"lat":35.704584},"C17":{"id":"C17","name":"Supply base C17","lon":51.420541,"lat":35.709943},"C18":{"id":"C18","name":"Supply base C18","lon":51.337125,"lat":35.678744},"C19":{"id":"C19","name":"Supply base C19","lon":51.312623,"lat":35.729942},"C20":{"id":"C20","name":"Supply base C20","lon":51.201536,"lat":35.759188},"C21":{"id":"C21","name":"Supply base C21","lon":51.512315,"lat":35.721866},"C22":{"id":"C22","name":"Supply base C22","lon":51.409767,"lat":35.769381},"C23":{"id":"C23","name":"Supply base C23","lon":51.401665,"lat":35.719283},"C24":{"id":"C24","name":"Supply base C24","lon":51.339055,"lat":35.725319},"C25":{"id":"C25","name":"Supply base C25","lon":51.628363,"lat":35.737923},"C26":{"id":"C26","name":"Supply base C26","lon":51.433812,"lat":35.694343},"C27":{"id":"C27","name":"Supply base C27","lon":51.334733,"lat":35.7234},"C28":{"id":"C28","name":"Supply base C28","lon":51.402169,"lat":35.792618},"C29":{"id":"C29","name":"Supply base C29","lon":51.463411,"lat":35.662224},"C30":{"id":"C30","name":"Supply base C30","lon":51.214719,"lat":35.720006}},"edges":[["S019","S089","1",1.2572],["S089","S066","1",0.9252999999999999],["S066","S088","1",1.3892],["S088","S035","1",1.2024000000000001],["S035","S110","1",0.9865],["S110","S061","1",0.7874],["S061","S073","1",0.8675],["S073","S093","1",0.9564],["S093","S060","1",1.0797],["S060","S071","1",0.6876],["S071","S047","1",0.9959],["S047","S004","1",0.9369],["S004","S032","1",0.6175],["S032","S042","1",0.9258],["S042","S009","1",0.8911],["S009","S119","1",0.8974],["S119","S027","1",0.572],["S027","S107","1",0.6091],["S107","S076","1",1.1501],["S076","S120","1",0.7475],["S120","S059","1",1.1311],["S059","S081","1",1.2375999999999998],["S081","S022","1",2.1991],["S022","S053","1",1.6954],["S053","S118","1",4.402699999999999],["S118","S045","1",2.052],["S045","S023","1",0.9183],["S023","S126","1",2.6102],["S045","S050","1B",3.1483000000000003],["S084","S020","2",1.3804],["S020","S075","2",1.3745999999999998],["S075","S031","2",1.0864],["S031","S041","2",0.9319],["S041","S021","2",1.0041],["S021","S082","2",1.0635],["S082","S039","2",1.3667],["S039","S070","2",1.4636],["S070","S008","2",0.9809],["S008","S033","2",0.8583],["S033","S015","2",0.8277],["S015","S094","2",0.7292000000000001],["S094","S009","2",0.607],["S009","S024","2",0.9587],["S024","S028","2",1.0149],["S028","S101","2",1.0409000000000002],["S101","S072","2",0.9779],["S072","S044","2",1.4072],["S044","S030","2",1.1275],["S030","S078","2",1.4923],["S078","S077","2",1.1385999999999998],["S087","S069","3",1.1482],["S069","S007","3",2.1519],["S007","S114","3",1.2338],["S114","S025","3",1.263],["S025","S108","3",0.9101],["S108","S064","3",1.4327999999999999],["S064","S026","3",1.9327999999999999],["S026","S067","3",0.9396],["S067","S068","3",1.3151],["S068","S043","3",0.7258],["S043","S060","3",0.8777999999999999],["S060","S111","3",0.936],["S111","S100","3",1.1468],["S100","S102","3",1.0063],["S102","S018","3",1.1541],["S018","S095","3",2.255],["S095","S096","3",1.5635],["S096","S036","3",0.8627999999999999],["S036","S038","3",2.3164000000000002],["S038","S056","3",1.0338],["S056","S079","3",1.0121],["S079","S113","3",1.2577],["S113","S001","3",1.2886],["S074","S115","4",1.2392],["S115","S112","4",0.983],["S112","S121","4",0.8605],["S121","S005","4",1.0028],["S005","S104","4",0.8496],["S104","S033","4",1.348],["S033","S032","4",1.0580999999999998],["S032","S083","4",0.6241],["S083","S018","4",1.2535999999999998],["S018","S099","4",1.1609],["S099","S044","4",2.5052],["S044","S034","4",0.7894],["S034","S098","4",2.0997],["S098","S017","4",0.9622999999999999],["S017","S055","4",1.4743],["S055","S006","4",1.4284000000000001],["S006","S080","4",1.5575],["S017","S085","4B",0.7513],["S085","S086","4B",0.6635],["S077","S006","5",2.6341],["S006","S123","5",5.2623999999999995],["S057","S049","6",0.9282999999999999],["S049","S052","6",1.0732000000000002],["S052","S051","6",1.132],["S051","S003","6",0.7233999999999999],["S003","S065","6",1.7971],["S065","S058","6",1.0071],["S058","S128","6",1.3648],["S128","S091","6",1.2143],["S091","S054","6",1.046],["S054","S029","6",1.2322],["S029","S124","6",1.3308],["S124","S102","6",1.6219000000000001],["S102","S092","6",0.784],["S092","S047","6",1.0551],["S047","S014","6",1.2405],["S014","S040","6",0.7882],["S040","S008","6",0.7807000000000001],["S008","S104","6",1.3733],["S104","S010","6",0.8369],["S010","S048","6",1.5652000000000001],["S048","S103","6",0.3422],["S103","S063","6",1.5109000000000001],["S063","S013","6",0.7717],["S013","S127","6",1.3592],["S127","S046","6",2.1115],["S109","S062","7",1.4859],["S062","S105","7",1.415],["S105","S011","7",1.2377],["S011","S016","7",1.7528],["S016","S029","7",0.7991],["S029","S090","7",2.1062],["S090","S072","7",1.248],["S072","S037","7",0.7978],["S037","S125","7",0.7132999999999999],["S125","S116","7",1.6349],["S116","S096","7",1.1114000000000002],["S096","S107","7",1.4930999999999999],["S107","S097","7",1.1858],["S097","S106","7",0.6969],["S106","S122","7",2.3574],["S122","S002","7",0.8877999999999999],["S002","S012","7",1.6445],["S012","S117","7",1.8784]],"fault":[[51.110388,35.750194],[51.133182,35.755733],[51.18022,35.765014],[51.199352,35.771372],[51.232761,35.77546],[51.26693,35.786707],[51.311241,35.797736],[51.422889,35.820607],[51.559067,35.818813],[51.653149,35.814839],[51.717103,35.808196],[51.756435,35.808909]],"ops":{"demand_factor":1.75,"road_time_factor":2,"rail_reopen_min":180,"direct_max_m":10000,"hubs":["S001","S006","S012","S018","S019","S020","S029","S031","S032","S033","S035","S046","S049","S053","S055","S057","S060","S061","S062","S072","S075","S084","S087","S090","S100","S102","S106","S107","S123"],"feeder_access_m":2000,"disabled_hubs":[],"last_mile_access_m":5000,"hub_open_min":{"S090":30,"S100":30,"S061":30,"S049":30,"S031":60,"S055":60,"S123":60,"S019":60,"S106":90,"S035":90,"S001":90,"S029":120,"S087":120,"S062":120,"S033":150,"S053":150,"S102":180,"S032":180,"S020":180,"S072":210,"S107":240,"S018":240,"S060":240,"S006":270,"S046":270,"S057":270,"S075":270,"S012":300,"S084":300}},"config":{"slot_min":30,"horizon_min":720,"reserve_window_min":240,"shared_direct_max_m":0,"beds_other":100,"beds_reference":200,"baseline_occupancy":0.8,"urgent_kits_per_patient_hour":0.0125,"coverage_radius_m":2000,"highway_limit_m":500,"operational_access_m":2000,"kit_kg":4,"kit_liters":8,"motor_kg":20,"motor_liters":40,"motor_kph":20,"road_detour_factor":1.35,"load_and_unload_min":8,"rail_kph":25,"rail_wait_min":8,"rail_transfer_min":6,"handling_in_min":8,"handling_out_min":8,"rail_kits_per_hub_per_slot":30,"late_window_weight":1,"early_window_weight":2,"default_source_stock":45,"source_stock":{"C01":80,"C02":80,"C03":80,"C04":80,"C05":80,"C06":80,"C07":80,"C08":80,"C09":80,"C10":80,"C11":80,"C12":80,"C13":80,"C14":80,"C15":80,"C16":80,"C17":80,"C18":80,"C19":80,"C20":80,"C21":80,"C22":60,"C23":60,"C24":60,"C25":60,"C26":120,"C27":120,"C28":120,"C29":120,"C30":120},"default_source_restock_kits_per_hour":15,"source_restock_kits_per_hour":{"C01":15,"C02":15,"C03":15,"C04":15,"C05":15,"C06":15,"C07":15,"C08":15,"C09":15,"C10":15,"C11":15,"C12":15,"C13":15,"C14":15,"C15":15,"C16":15,"C17":15,"C18":15,"C19":15,"C20":15,"C21":15,"C22":15,"C23":15,"C24":15,"C25":15,"C26":15,"C27":15,"C28":15,"C29":15,"C30":15},"hospital_inputs":{},"levels":{"L1":{"demand_factor":1,"road_time_factor":1,"rail_reopen_min":0,"direct_max_m":3000},"L2":{"demand_factor":1.25,"road_time_factor":1.4,"rail_reopen_min":0,"direct_max_m":0},"L3":{"demand_factor":1.5,"road_time_factor":1.6,"rail_reopen_min":20,"direct_max_m":0},"L4":{"demand_factor":1.75,"road_time_factor":2,"rail_reopen_min":180,"direct_max_m":3000}},"scenario_overrides":{},"transport_variants":{"L2_priority_transfer_minutes":12,"L4_early_reopen_min":120}},"selection":{"fault_min_km":3,"fault_max_km":8,"hub_max_km":5,"zone_max_km":10,"kits_per_zone":42,"reserve_per_site":8,"bed_multiplier":0.21,"cap_ceiling":null,"design":"single","allow_specialty":true,"beds":"beds_proxy","require_verified":false,"zones":["H034","H021","H017","H001","H026","H024","H025"],"service_seconds":20,"fleet_seconds":8,"arrival_seconds":5}};
+'use strict';
+// The same engine drives interactive scenarios and the reproducible batch analysis.
+const BASE={mw:6.5,depth:12,position:50,vs:750,radius:10,proxy:100,layout:'original',limit:0.55};
+const CASES=[
+ ['Centre · Baseline',6.5,12,50],['Centre · Deep',6.5,20,50],['Centre · Shallow',6.5,5,50],
+ ['West · Moderate',6,12,24],['West · Strong',7,8,24],['East · Moderate',6,12,70],
+ ['East · Strong',7,8,70],['Centre · Strong',7.4,6,50],['Centre · Mild',5.5,15,50]
+].map(([label,mw,depth,position],i)=>({label,id:'S'+(i+1),mw,depth,position}));
+const rad=Math.PI/180;
+// Vincenty's inverse on WGS84. All input pairs are local to Tehran.
+function km(a,b){
+ const f=1/298.257223563, R=6378.137*(1-f);
+ const u=Math.atan((1-f)*Math.tan(a.lat*rad)),v=Math.atan((1-f)*Math.tan(b.lat*rad));
+ const su=Math.sin(u),sv=Math.sin(v),cu=Math.cos(u),cv=Math.cos(v),L=(b.lon-a.lon)*rad;
+ let l=L,c,s,t,q,m;
+ for(let i=0;i<15;i++){
+   s=Math.hypot(cv*Math.sin(l),cu*sv-su*cv*Math.cos(l)); if(!s)return 0;
+   c=su*sv+cu*cv*Math.cos(l); t=Math.atan2(s,c);
+   const p=cu*cv*Math.sin(l)/s; q=1-p*p;m=q?c-2*su*sv/q:0;
+   const C=f*q*(4+f*(4-3*q))/16;
+   const next=L+(1-C)*f*p*(t+C*s*(m+C*c*(2*m*m-1)));
+   if(Math.abs(l-next)<1e-13)break; l=next;
+ }
+ const z=q*(6378.137**2/R**2-1), A=1+z*(4096+z*(-768+z*(320-175*z)))/16384;
+ const B=z*(256+z*(-128+z*(74-47*z)))/1024;
+ return R*A*(t-B*s*(m+B/4*(c*(2*m*m-1)-B*m*(4*s*s-3)*(4*m*m-3)/6)));
+}
+// Akkar, Sandikkaya & Bommer (2014), Rhyp model, horizontal median PGA in g.
+// The fault metadata give rake 60 degrees, hence the reverse term.
+function ground(m,h,d,vs){
+ const x=m-6.75,u=Math.min(vs,1000)/750;
+ const rock=Math.exp(3.26685+(x<=0?.0029:-.5096)*x-.04846*(8.5-m)**2+
+        (-1.47905+.2529*x)*Math.log(Math.hypot(d,h,7.5))+.0937);
+ const factor=-.41997*Math.log(u)-(u<1?.28846*Math.log((rock+2.5*u**3.2)/((rock+2.5)*u**3.2)):0);
+ return rock*Math.exp(factor);
+}
+function simulator(data){
+ const {nodes:N,edges,config:C,ops:O,selection:P}=data;
+ const group=k=>Object.keys(N).filter(id=>id.startsWith(k)).sort();
+ const depots=group('C'),hospitals=group('H'),stations=group('S');
+ const fault=data.fault.map(([lon,lat])=>({lon,lat}));
+ let length=0;fault[0].s=0;
+ for(let i=1;i<fault.length;i++)fault[i].s=length+=km(fault[i-1],fault[i]);
+ function along(f){
+   const b=fault.findIndex((v,i)=>i>0&&v.s>=length*f-1e-8),p=fault[b-1],q=fault[b];
+   const r=(length*f-p.s)/(q.s-p.s);
+   return {lat:p.lat+r*(q.lat-p.lat),lon:p.lon+r*(q.lon-p.lon)};
+ }
+ const count=Math.ceil(length/.2);
+ const samples=Array.from({length:count},(_,i)=>along((i+.5)/count));
+ const cache=new Map();
+ function distance(i,j){
+   const k=i<j?i+j:j+i;
+   if(!cache.has(k))cache.set(k,km(N[i],N[j]));
+   return cache.get(k);
+ }
+ const corridor=hospitals.filter(i=>N[i].fault>=3&&N[i].fault<=10);
+ const sampleDistances=Object.fromEntries(corridor.map(i=>[i,samples.map(p=>km(N[i],p))]));
+ const feeders=O.hubs.flatMap(s=>depots.filter(d=>distance(s,d)<=2).map(d=>({d,s,first:distance(s,d)})));
+ const step=30,slot=t=>step*Math.ceil(t/step);
+ function run(input={}){
+   const p={...BASE,...input},ep=along(p.position/100);
+   const shock=a=>ground(p.mw,p.depth,km(a,ep),p.vs);
+   const g=Object.fromEntries(Object.keys(N).map(k=>[k,shock(N[k])]));
+   const zones=p.layout==='original'?P.zones.map(id=>({...N[id],qty:42})):
+     Array.from({length:14},(_,i)=>({...along((i+.5)/14),id:'Z'+(i+1),name:'Segment '+(i+1),qty:21}));
+   const shut=stations.filter(k=>g[k]>=.55);
+   const blocked=edges.map(([a,b])=>Math.max(g[a],g[b],shock({lat:(N[a].lat+N[b].lat)/2,lon:(N[a].lon+N[b].lon)/2}))>=.5);
+   const adj={};
+   edges.forEach(([a,b,l,d],i)=>{
+     if(blocked[i])return;
+     for(const [x,y] of [[a,b],[b,a]])(adj[x]??=[]).push({y,l,d});
+   });
+   // Dijkstra on station-line pairs, including interchange time.
+   function paths(s){
+     let queue=[{id:s,l:'',path:[s],t:0}],seen=new Set(),best={};
+     while(queue.length){
+       queue.sort((a,b)=>b.t-a.t);
+       const u=queue.pop(),key=u.id+'-'+u.l;
+       if(seen.has(key))continue;seen.add(key);best[u.id]??=u;
+       for(const {y,l,d} of adj[u.id]||[]){
+         if(!seen.has(y+'-'+l))queue.push({id:y,l,t:u.t+d*60/C.rail_kph+(u.l&&l!==u.l?C.rail_transfer_min:0),path:[...u.path,y]});
+       }
+     }
+     return best;
+   }
+   const access=feeders.filter(r=>g[r.d]<.55&&g[r.s]<.45&&adj[r.s]);
+   const tree=Object.fromEntries([...new Set(access.map(r=>r.s))].map(s=>[s,paths(s)]));
+   const drive=(d,a,b)=>slot(C.load_and_unload_min+60*d*C.road_detour_factor*(1+Math.min(1.5,3*Math.max(g[a],g[b])))/C.motor_kph);
+   const routes={},screen={},eligible=[];
+   for(const i of hospitals){
+     const n=N[i],assumed=!n.beds,nominal=assumed?p.proxy:Math.floor(n.beds*.21);
+     const factor=g[i]>=p.limit?0:g[i]>=.75*p.limit?.5:g[i]>=.5*p.limit?.75:1;
+     const cap=Math.floor(nominal*factor);
+     const info=screen[i]={id:i,pga:g[i],assumed,nominal,cap,reason:''};
+     if(!corridor.includes(i)){info.reason='band';continue}
+     if(!factor){info.reason='shaking';continue}
+     if(!cap){info.reason='unknown';continue}
+     const near=zones.map(z=>km(z,n));
+     if(Math.min(...near)>p.radius){info.reason='reach';continue}
+     const options=[];
+     for(const e of O.hubs){
+       const last=distance(i,e);if(last>5||g[e]>=.45)continue;
+       for(const {d,s,first} of access){
+         const rail=tree[s][e];if(!rail||e===s)continue;
+         const peak=Math.max(...rail.path.map(a=>g[a]));
+         const open=Math.max(O.hub_open_min[s],O.hub_open_min[e],peak>=.35?240:peak>=.25?180:peak>=.15?120:60);
+         const t1=drive(first,d,s),t2=slot(rail.t+C.rail_wait_min+C.handling_out_min),t3=drive(last,e,i);
+         const start=Math.max(open,slot(t1+C.handling_in_min));
+         if(start+t2+t3<=720)options.push({d,s,e,i,first,last,path:rail.path,start,t1,t2,t3,score:start+t2+t3+first+last+rail.t*.1});
+       }
+     }
+     if(!options.length){info.reason='rail';continue}
+     options.sort((a,b)=>a.score-b.score);
+     routes[i]=options;
+     eligible.push({i,cap,near,mask:sampleDistances[i].map(x=>x<=p.radius)});
+   }
+   // Enumerate all spaced sets. Each selected site must receive a positive allocation.
+   // Integral max flow with one guaranteed unit per site in the first phase.
+   function allocate(set){
+     const n=set.length,m=zones.length,end=n+m+1,rows=Array.from({length:end+1},()=>new Int16Array(end+1));
+     const graph=rows.map(()=>[]);
+     function link(i,j,u){rows[i][j]=u;graph[i].push(j);graph[j].push(i)}
+     zones.forEach((z,k)=>link(1+n+k,end,z.qty));
+     set.forEach(({near},k)=>{
+       link(0,k+1,1);
+       near.map((d,j)=>({d,j})).filter(x=>x.d<=p.radius).sort((a,b)=>a.d-b.d).forEach(({j})=>link(k+1,1+n+j,294));
+     });
+     let total=0;
+     function push(){
+       for(;;){
+         const prev=new Int16Array(end+1).fill(-1),q=[0];prev[0]=0;
+         for(let a=0;a<q.length&&prev[end]===-1;a++){
+           const u=q[a];
+           for(const b of graph[u])if(rows[u][b]>0&&prev[b]===-1){prev[b]=u;q.push(b)}
+         }
+         if(prev[end]===-1)return;
+         let x=294;
+         for(let u=end;u;u=prev[u])x=Math.min(x,rows[prev[u]][u]);
+         for(let u=end;u;u=prev[u]){rows[prev[u]][u]-=x;rows[u][prev[u]]+=x}
+         total+=x;
+       }
+     }
+     push();if(total<n)return null;
+     set.forEach((a,k)=>rows[0][k+1]=a.cap-1);push();
+     const flows=set.map((a,k)=>zones.map((z,j)=>rows[1+n+j][1+k]));
+     return {flows,total};
+   }
+   let best={ids:[],total:0,covered:0,cost:Infinity,flows:[]},tested=0;
+   function search(set,tail){
+     for(let k=0;k<tail.length;k++){
+       const a=tail[k],next=set.concat(a);tested++;
+       const res=allocate(next);if(!res)continue;
+       if(res.total>=best.total){
+         let covered=0;
+         for(let j=0;j<count;j++)if(next.some(o=>o.mask[j]))covered++;
+         const cost=next.reduce((sum,o,j)=>sum+res.flows[j].reduce((r,x,t)=>r+x*(o.near[t]+10*g[o.i]+routes[o.i][0].score/60),0),0);
+         if(res.total>best.total||covered>best.covered||(covered===best.covered&&cost<best.cost))
+           best={...res,ids:next.map(o=>o.i),covered,cost};
+       }
+       search(next,tail.slice(k+1).filter(b=>distance(a.i,b.i)>=10));
+     }
+   }
+   search([],eligible);
+   const ids=best.ids,pairs=ids.flatMap((i,k)=>ids.slice(k+1).map(j=>({a:i,b:j,km:distance(i,j)})));
+   const cover=samples.map((_,j)=>ids.some(i=>sampleDistances[i][j]<=p.radius));
+   const sites=ids.map((i,k)=>{
+     const qty=best.flows[k].reduce((x,y)=>x+y,0);
+     return {...screen[i],qty,reserve:Math.min(8,qty),flows:best.flows[k]};
+   });
+   zones.forEach((z,j)=>z.unassigned=z.qty-sites.reduce((a,t)=>a+t.flows[j],0));
+   // Earliest arrival dispatch with shared entry and exit limits per 30-minute slot.
+   const used={},draw={},trips=[];
+   for(const a of sites)a.remaining=a.qty-a.reserve;
+   let more=true;
+   while(more){
+     more=false;
+     for(const a of sites){
+       if(!a.remaining)continue;
+       let win=null;
+       for(const r of routes[a.id]){
+         const stock=C.source_stock[r.d]-(draw[r.d]||0);
+         if(stock<=0)continue;
+         for(let t=r.start;t+r.t2+r.t3<=720;t+=step){
+           const arrive=t+r.t2+r.t3;
+           if(win&&arrive>=win.arrive)break;
+           const keys=[r.s+'@'+t,r.e+'@'+(t+r.t2)];
+           const qty=Math.min(a.remaining,5,stock,...keys.map(k=>30-(used[k]||0)));
+           if(qty<=0)continue;
+           win={...r,depart:t-slot(r.t1+C.handling_in_min),rail:t,exit:t+r.t2,arrive,qty,keys};break;
+         }
+       }
+       if(!win)continue;
+       more=true;
+       for(const k of win.keys)used[k]=(used[k]||0)+win.qty;
+       draw[win.d]=(draw[win.d]||0)+win.qty;a.remaining-=win.qty;trips.push(win);
+     }
+   }
+   for(const a of sites)a.first=trips.find(t=>t.i===a.id)?.arrive??null;
+   const timeline=Array.from({length:25},(_,j)=>{
+     const time=j*30,local=sites.map(a=>{
+       const received=trips.reduce((v,t)=>v+(t.i===a.id&&t.arrive<=time?t.qty:0),0)+a.reserve;
+       const need=Math.ceil(a.qty*j/24);
+       return {id:a.id,received,need,gap:Math.max(0,need-received)};
+     });
+     const lost=Math.ceil((294-best.total)*j/24);
+     return {time,local,need:local.reduce((s,v)=>s+v.need,lost),gap:local.reduce((s,v)=>s+v.gap,lost),received:local.reduce((s,v)=>s+v.received,0)};
+   });
+   return {p,ep,g,zones,shut,blocked,screen,sites,pairs,cover,eligible:eligible.length,tested,assigned:best.total,coverage:best.covered/count,minimum:pairs.length?Math.min(...pairs.map(a=>a.km)):null,trips,timeline};
+ }
+ return {run,length,along,fault,samples,N,edges,stations,hospitals,depots};
+}
+if(typeof module!=='undefined')module.exports={BASE,CASES,simulator,km,ground};
+
+const $=id=>document.getElementById(id),sim=simulator(DATA),{N,edges}=sim;
+const fa=(x,d=0)=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=i=>N[i].name.replace(/ Hospital$/i,'');
+const clock=t=>t==null?'—':String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const presets=$('event'),geo=$('geo'),tip=$('tip');
+presets.innerHTML=CASES.map((v,i)=>'<option value="'+i+'">'+v.id+'  ·  '+v.label+'  |  '+v.mw+' Mw · '+v.depth+' km</option>').join('')+'<option value="-1" disabled>Custom scenario</option>';
+let R,timer,tab=0,report,held=null,bounds=[0,0,1000,460],cacheTable;
+const stats=(k,v,l,c)=>'<div><span>'+k+'</span><strong class="'+c+'">'+v+'</strong><span>'+l+'</span></div>';
+function inputs(){
+ const p={};
+ for(const k in BASE)p[k]=k==='layout'?$(k).value:+$(k).value;
+ return p;
+}
+function set(p){
+ for(const k in BASE)if(k in p)$(k).value=k==='limit'?String(p[k]).replace(/^0/,''):p[k];
+ calculate();
+}
+function calculate(){
+ stop();const p=inputs();
+ presets.value=CASES.findIndex(s=>['mw','depth','position'].every(k=>s[k]===p[k]));
+ $('mout').textContent=fa(p.mw,1)+' Mw';$('hout').textContent=fa(p.depth)+' km';$('pout').textContent=fa(p.position)+'%';
+ R=sim.run(p);
+ $('coords').textContent=R.ep.lat.toFixed(4)+'° N   ·   '+R.ep.lon.toFixed(4)+'° E';
+ const gap=R.timeline[24].gap;
+ $('metrics').innerHTML=stats('Active hospitals',fa(R.sites.length),'of '+fa(R.eligible)+' eligible sites','ok')+
+ stats('Minimum spacing',R.minimum==null?'—':fa(R.minimum,2)+' km',R.minimum==null?'Fewer than two sites':'Minimum allowed 10 km','cold')+
+ stats('Fault coverage',fa(R.coverage*100,1)+'%',fa(R.coverage*sim.length,1)+' of '+fa(sim.length,1)+' km','ok')+
+ stats('12-hour shortfall',fa(gap)+' kits',fa(294-gap)+' of 294 kits supplied',gap?'hot':'ok');
+ $('sites').innerHTML='<div class="row"><h2>Selected hospitals</h2><small>Capacity used</small></div>'+
+ (R.sites.map((a,j)=>'<div class="site"><b><span class="badge">'+fa(j+1)+'</span>'+esc(name(a.id))+'</b><div class="row"><small>'+a.id+' · '+fa(a.pga,3)+' g</small><span>'+fa(a.qty)+' of '+fa(a.cap)+' kits'+(a.assumed?' *':'')+'</span></div><div class="track"><i style="width:'+100*a.qty/a.cap+'%"></i></div><div class="row dim"><span>First delivery</span><bdi>'+clock(a.first)+'</bdi></div></div>').join('')||'<p class="hot sub">No eligible destination under the current settings.</p>')+
+ (R.sites.some(a=>a.assumed)?'<p class="dim sub">* Assumed limit of '+fa(p.proxy)+' kits for sites without bed counts</p>':'')+
+ '<div class="sep row"><span>Unassigned demand</span><b class="'+(R.assigned<294?'hot':'ok')+'">'+fa(294-R.assigned)+' kits</b></div><div class="row dim"><span>Closed stations</span><span>'+fa(R.shut.length)+' of '+fa(sim.stations.length)+'</span></div><div class="row dim"><span>Blocked rail segments</span><span>'+fa(R.blocked.filter(Boolean).length)+' of '+fa(edges.length)+'</span></div>';
+ draw();renderTime();table();
+}
+presets.onchange=()=>set(CASES[+presets.value]);$('reset').onclick=()=>{bounds=[0,0,1000,460];$('time').value=240;set(BASE)};
+for(const k in BASE)$(k).oninput=calculate;
+const xy=p=>[40+(p.lon-51.110388)*1420,80+(35.82-p.lat)*1742],pos=i=>xy(N[i]);
+const path=pts=>'M'+pts.map(a=>a.map(v=>v.toFixed(2)).join(',')).join('L');
+const poly=(pts,color,width,extra='')=>'<path d="'+path(pts)+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" '+extra+'/>';
+const circ=([x,y],r,c,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+extra+'/>';
+const txt=(x,y,t,c='#e1ecf2',size=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'" font-weight="bold" stroke="#0a1823" stroke-width="4" paint-order="stroke">'+esc(t)+'</text>';
+const hint=(t,s)=>'<g data-tip="'+esc(t)+'">'+s+'</g>';
+const info=i=>N[i].name+' · '+i+' · '+fa(R.g[i],3)+' g';
+function draw(){
+ geo.setAttribute('viewBox',bounds.join(' '));
+ let h='<defs><pattern id="gridlines" width="78.6" height="78.6" patternUnits="userSpaceOnUse"><path d="M78.6 0H0V78.6" fill="none" stroke="#1b3140" stroke-width="1"/></pattern></defs><rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#gridlines)"/>';
+ const ep=xy(R.ep);
+ if($('shaking').checked){
+   for(const [a,color] of [[.15,'#47b9ba'],[.25,'#ffc251'],[.4,'#ff9340'],[.55,'#ff5a47']]){
+     let d=0;while(d<80&&ground(R.p.mw,R.p.depth,d,R.p.vs)>=a)d+=.1;
+     if(d)h+=circ(ep,d*15.72,color,'fill-opacity=".13" stroke="'+color+'" stroke-opacity=".44"');
+   }
+   h+=txt(814,435,'PGA   ≥ 0.15  /  0.25  /  0.40  /  0.55 g','#fbd79b',14);
+ }
+ if($('rings').checked)for(const a of R.sites)h+=circ(pos(a.id),15.72*R.p.radius,'#bbee90','stroke="#addf9d" stroke-dasharray="6 5" stroke-opacity=".55" fill-opacity=".056"');
+ const colors=['','#ee6e80','#5092ee','#7ed5ff','#fae26d','#65d48f','#fb90c2','#c18bed'];
+ edges.forEach(([a,b,l],i)=>{h+=poly([pos(a),pos(b)],R.blocked[i]?'#ff785f':colors[+l]||'#8599ab',R.blocked[i]?3:2.4,R.blocked[i]?'stroke-dasharray="4 5"':'opacity=".56"')});
+ for(const i of sim.stations){
+   const [x,y]=pos(i);
+   h+=hint(info(i),R.shut.includes(i)?'<path d="M'+(x-4)+' '+(y-4)+'l8 8m-8 0l8 -8" stroke="#ff8b79" stroke-width="2.7"/>':circ([x,y],2.65,'#93b0c2','stroke="#122331"'));
+ }
+ if($('other').checked)for(const i of sim.hospitals){
+   const a=R.screen[i];h+=hint(info(i)+' · '+reason(a),circ(pos(i),4,a.reason?'#8294a8':'#c3eba5','stroke="#112430" stroke-width="1.3"'));
+ }
+ if($('links').checked)R.sites.forEach(a=>a.flows.forEach((v,j)=>{if(v)h+=hint(fa(v)+' kits',poly([pos(a.id),xy(R.zones[j])],'#ffda82',1.8,'stroke-dasharray="5 4"'))}));
+ if($('roads').checked){
+   const seen=new Set(),ds=new Set();
+   for(const t of R.trips){
+     const key=t.d+t.s+t.e+t.i;if(seen.has(key))continue;seen.add(key);ds.add(t.d);
+     h+=poly(t.path.map(pos),'#6decfa',3.3,'opacity=".85"');
+     for(const pair of [[t.d,t.s],[t.e,t.i]])h+=poly(pair.map(pos),'#ffdf95',2,'stroke-dasharray="4 4"');
+   }
+   for(const i of ds){const [x,y]=pos(i);h+=hint('Depot · '+info(i),'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#ffdb8d" stroke="#122330"/>')}
+ }
+ h+=poly(sim.fault.map(xy),'#101a23',10);
+ for(let j=0;j<R.cover.length;j++)h+=poly([xy(sim.along(j/R.cover.length)),xy(sim.along((j+1)/R.cover.length))],R.cover[j]?'#c0f1a0':'#ff9179',5.2);
+ h+=txt(105,135,'Western end','#ffb49f',15)+txt(909,57,'Eastern end','#ffb49f',15);
+ for(const z of R.zones){const [x,y]=xy(z);h+=hint(z.name+' · Unassigned '+fa(z.unassigned)+' of '+fa(z.qty),'<path d="M'+x+' '+(y-7)+'l7 7 -7 7 -7 -7Z" stroke="#172531" stroke-width="2" fill="#ffda87"/>')}
+ h+=hint('Epicentre · '+fa(ground(R.p.mw,R.p.depth,0,R.p.vs),3)+' g',circ(ep,16,'none','stroke="#ffac59" stroke-width="2.5"')+circ(ep,8,'#ff903c','stroke="#331f14" stroke-width="2"')+circ(ep,3,'#fff'));
+ h+=txt(ep[0],ep[1]-25,'Mw '+R.p.mw.toFixed(1),'#ffc083',17);
+ R.sites.forEach((a,j)=>{
+   const [x,y]=pos(a.id);let label=name(a.id);
+   if(label.length>20)label=label.slice(0,19)+'…';
+   h+=hint(info(a.id)+' · '+fa(a.qty)+' kits',circ([x,y],15,'#c0f1a0','stroke="#0e1e28" stroke-width="3"')+
+    '<text x="'+x+'" y="'+(y+6)+'" fill="#132824" text-anchor="middle" font-size="18" font-weight="bold">'+fa(j+1)+'</text>'+txt(x,y+35,label,'#d9ffc9',16));
+ });
+ h+='<path d="M38 424v7h157.2v-7" fill="none" stroke="#b1c6d3" stroke-width="2"/>'+txt(117,419,'10 km','#b1c6d3',13)+txt(966,384,'N','#acc7d6',13)+'<path d="M966 390l-7 20 7-5 7 5Z" fill="#acc7d6"/><g id="dots"></g>';
+ geo.innerHTML=h;dots();
+}
+function dots(){
+ if(!$('dots'))return;
+ const t=+$('time').value;
+ let h='',seen=new Set();
+ if($('roads').checked)for(const a of R.trips){
+   if(t<a.depart||t>=a.arrive)continue;
+   const pts=t<a.rail?[a.d,a.s]:t<a.exit?a.path:[a.e,a.i];
+   const k=pts.join();if(seen.has(k))continue;seen.add(k);
+   const coords=pts.map(pos),f=t<a.rail?(t-a.depart)/(a.rail-a.depart):t<a.exit?(t-a.rail)/(a.exit-a.rail):(t-a.exit)/a.t3;
+   const j=Math.floor(f*(pts.length-1)),u=f*(pts.length-1)-j;
+   h+=circ(coords[j].map((v,b)=>v+(coords[j+1][b]-v)*u),5,'white','stroke="#056c7a" stroke-width="2"');
+ }
+ $('dots').innerHTML=h;
+}
+for(const k of ['other','links','shaking','roads','rings'])$(k).onchange=draw;
+function zoom(f){
+ const [x,y,w,h]=bounds;if(w*f<185||w*f>1600)return;
+ bounds=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];draw();
+}
+$('plus').onclick=()=>zoom(.75);$('minus').onclick=()=>zoom(1/.75);$('home').onclick=()=>{bounds=[0,0,1000,460];draw()};
+geo.onpointerdown=e=>{held=[e.clientX,e.clientY,...bounds];geo.setPointerCapture(e.pointerId)};
+geo.onpointerup=geo.onpointercancel=()=>held=null;
+geo.onpointermove=e=>{
+ const g=e.target.closest('[data-tip]');tip.hidden=!g||!!held;
+ if(held){const [u,v,x,y,w,h]=held,f=geo.getScreenCTM().a;bounds=[x+(u-e.clientX)/f,y+(v-e.clientY)/f,w,h];geo.setAttribute('viewBox',bounds.join(' '))}
+ else if(g){tip.textContent=g.dataset.tip;tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+10))+'px';tip.style.top=Math.min(innerHeight-tip.offsetHeight-3,e.clientY+15)+'px'}
+};
+geo.onpointerleave=()=>tip.hidden=true;
+function renderTime(){
+ const t=+$('time').value,a=R.timeline[t/30],peak=Math.max(...R.timeline.map(z=>z.gap));
+ $('clock').textContent=clock(t);
+ $('current').innerHTML='<b class="hot">'+fa(a.gap)+' kits short</b> <span class="dim"> · Demand '+fa(a.need)+' · Stock and deliveries '+fa(a.received)+'</span>';
+ $('plot').innerHTML=R.timeline.map((r,j)=>{
+   const height=2+62*r.gap/(peak||1);
+   return '<rect width="31" x="'+(5+j*38.3)+'" y="'+(67-height)+'" height="'+height+'" rx="3" fill="'+(r.time===t?'#ffac80':r.time<t?'#60bbcc':'#395368')+'"><title>'+clock(r.time)+' · '+fa(r.gap)+'</title></rect>';
+ }).join('');
+ $('summary').innerHTML='<span>Peak shortfall '+fa(peak)+' kits at '+clock(R.timeline.find(z=>z.gap===peak).time)+'</span><span>Hour 4 · '+fa(R.timeline[8].gap)+' kits</span><span>Hour 8 · '+fa(R.timeline[16].gap)+' kits</span>';
+ dots();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{
+ if(timer)return stop();if(+$('time').value>=720)$('time').value=0;
+ renderTime();$('play').textContent='Pause';timer=setInterval(()=>{$('time').value=+$('time').value+30;renderTime();if(+$('time').value>=720)stop()},700)
+};
+$('restart').onclick=()=>{stop();$('time').value=0;renderTime()};$('time').oninput=()=>{stop();renderTime()};
+$('plot').onclick=e=>{const b=$('plot').getBoundingClientRect();$('time').value=Math.floor((e.clientX-b.left)/b.width*25)*30;stop();renderTime()};
+function reason(a){
+ return ({band:'Outside the 3–10 km zone',shaking:'Shaking threshold reached',unknown:'No baseline capacity',reach:'Outside demand radius',rail:'No feasible route'})[a.reason]||
+ (R.sites.some(v=>v.id===a.id)?'Active':R.sites.some(v=>km(N[v.id],N[a.id])<10)?'Too close to a selected site':'Eligible, not selected');
+}
+const tabs=['Distances','Allocation','Screening','Trips','Timeline','Compare scenarios'];
+function table(){
+ $('nav').innerHTML=tabs.map((v,k)=>'<button aria-pressed="'+(k===tab)+'" data-k="'+k+'">'+v+'</button>').join('');
+ let title,head,rows;
+ if(tab===0){
+   title='Straight-line distances between selected hospitals in kilometres';
+   head=['Hospital A','Hospital B','Distance (km)','Spacing check'];
+   rows=R.pairs.map(v=>[name(v.a),name(v.b),v.km.toFixed(3),v.km>=10?'Pass':'Fail']);
+ }else if(tab===1){
+   title='Each row represents a demand point. Hospital columns show the number of kits allocated.';
+   head=['Demand point','Demand',...R.sites.map(a=>name(a.id)),'Unassigned'];
+   rows=R.zones.map((z,j)=>[z.name,z.qty,...R.sites.map(a=>a.flows[j]),z.unassigned]);
+ }else if(tab===2){
+   title='Capacity after shaking, before location and transport constraints';
+   head=['ID','Centre','Status','Fault distance (km)','PGA (g)','Capacity','Capacity basis'];
+   rows=Object.values(R.screen).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason)||a.pga-b.pga).map(a=>[a.id,name(a.id),reason(a),N[a.id].fault,a.pga.toFixed(3),a.cap,a.assumed?'Assumed':'Reported beds']);
+ }else if(tab===3){
+   title='Each row represents a shipment of up to five kits. Times are relative to the earthquake.';
+   head=['Depot','Rail entry','Rail exit','Destination','kits','Dispatch','Train departure','Exit','Arrival','Rail route'];
+   rows=[...R.trips].sort((a,b)=>a.depart-b.depart).map(a=>[a.d,name(a.s),name(a.e),name(a.i),a.qty,...[a.depart,a.rail,a.exit,a.arrive].map(clock),a.path.join(' → ')]);
+ }else if(tab===4){
+   title='Kit counts at the end of each 30-minute interval';
+   head=['Time','Cumulative demand','Stock and deliveries','Shortfall',...R.sites.map(a=>'Shortfall '+name(a.id))];
+   rows=R.timeline.map(a=>[clock(a.time),a.need,a.received,a.gap,...a.local.map(b=>b.gap)]);
+ }else{
+   title='All scenarios use the same coverage, capacity and soil settings.';
+   head=['Scenario','Mw','Depth (km)','Position from west (%)','Hospitals','Minimum spacing (km)','Coverage (%)','Allocated','12-hour shortfall'];
+   const k=JSON.stringify([R.p.layout,R.p.vs,R.p.limit,R.p.proxy,R.p.radius]);
+   if(cacheTable?.k!==k)cacheTable={k,rows:CASES.map(p=>{const r=sim.run({...R.p,...p});return [p.id+' · '+p.label,p.mw,p.depth,p.position,r.sites.map(a=>a.id).join(' / ')||'—',r.minimum?.toFixed(3)??'—',(100*r.coverage).toFixed(1),r.assigned,r.timeline[24].gap]})};
+   rows=cacheTable.rows;
+ }
+ report=[head,...rows];
+ $('grid').innerHTML='<p class="dim sub">'+title+'</p>'+(rows.length?'<div class="scroll"><table><thead><tr>'+head.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,j)=>'<tr>'+row.map((v,i)=>'<td>'+(tab===5&&!i?'<button data-preset="'+j+'">'+esc(v)+'</button>':'<bdi>'+esc(v)+'</bdi>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="sub">'+(tab===0?'Select at least two destinations to calculate distances.':'No trips recorded.')+'</p>');
+}
+$('nav').onclick=e=>{if(e.target.dataset.k!==undefined){tab=+e.target.dataset.k;table()}};
+$('grid').onclick=e=>{if(e.target.dataset.preset!==undefined){set(CASES[+e.target.dataset.preset]);window.scrollTo(0,0)}};
+function save(data,ext){
+ const a=document.createElement('a');a.download='Tehran_M'+R.p.mw+'_H'+R.p.depth+'_P'+R.p.position+(ext==='csv'?'_table'+(tab+1):'')+'.'+ext;
+ a.href=URL.createObjectURL(new Blob([data],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('csv').onclick=()=>save('\ufeff'+report.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'csv');
+$('json').onclick=()=>save(JSON.stringify({...R,nodes:N,edges,trace:sim.fault},null,2),'json');
+set(BASE);
+</script></body></html>
