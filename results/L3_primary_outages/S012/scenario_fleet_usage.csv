@@ -1,0 +1,117 @@
+﻿scenario,location_id,name_fa,motorcycles_staged,peak_simultaneous_trips
+without_replacement,C01,اسکان مدیریت بحران,0,0
+without_replacement,C02,باشگاه و سوله ی مدیریت بحران,0,0
+without_replacement,C03,سالن ورزشی مدیریت بحران,0,0
+without_replacement,C04,سالن ورزشی مدیریت بحران خاوران,0,0
+without_replacement,C05,ستاد مدیریت بحران,7,6
+without_replacement,C06,ستاد مدیریت بحران منطقه پنج,11,6
+without_replacement,C07,سوله مدیریت بحران,0,0
+without_replacement,C08,سوله مدیریت بحران بیمه (تزریق واکسن کرونا),6,6
+without_replacement,C09,سوله مدیریت بحران شهید عراقی,0,0
+without_replacement,C10,سوله مدیریت بحران منطقه ۱۶,0,0
+without_replacement,C11,سوله مدیریت بحران منطقه ۱۸,3,3
+without_replacement,C12,مدیریت بحران,6,6
+without_replacement,C13,مدیریت بحران منطقه ۱۵,0,0
+without_replacement,C14,مدیریت بحران منطقه ۲۱,0,0
+without_replacement,C15,مدیریت ستاد بحران و پدافند غیرعامل شهرداری تهران منطقه شش,15,13
+without_replacement,C16,پایگاه اورژانس و ستاد بحران,0,0
+without_replacement,C17,پایگاه مدیریت بحران - سوله بحران,14,12
+without_replacement,C18,پایگاه مدیریت بحران فتح,0,0
+without_replacement,C19,پایگاه ویژه ستاد مدیریت بحران منطقه ۵,6,6
+without_replacement,C20,پایگاه پشتیبانی مدیریت بحران,3,3
+without_replacement,C21,پایگاه پشتیبانی مدیریت بحران,12,6
+without_replacement,C22,سازمان جمعیت هلال احمر,0,0
+without_replacement,C23,سازمان مدیریت بحران کشور,12,10
+without_replacement,C24,مدیریت بحران شهر تهران,0,0
+without_replacement,C25,مرکز کنترل مدیریت بحران شهرداری تهران,0,0
+without_replacement,C26,جمعیت هلال احمر منطقه ۱۳,12,10
+without_replacement,C27,مرکز اهدای خون,0,0
+without_replacement,C28,هلال احمر,0,0
+without_replacement,C29,هلال احمر منطقه ۱۴,0,0
+without_replacement,C30,پایگاه امداد و نجات هلال احمر,0,0
+without_replacement,S001,آزادگان,7,6
+without_replacement,S006,ارم سبز,6,6
+without_replacement,S018,تئاتر شهر,6,6
+without_replacement,S019,تجریش,9,7
+without_replacement,S020,تهرانپارس,3,0
+without_replacement,S029,دانشگاه تربیت مدرس,9,9
+without_replacement,S031,دانشگاه علم و صنعت,6,6
+without_replacement,S032,دروازه دولت,6,6
+without_replacement,S033,دروازه شمیران,8,8
+without_replacement,S035,دکتر شریعتی,9,6
+without_replacement,S046,شهدای دولت آباد,10,10
+without_replacement,S049,شهدای کن,9,9
+without_replacement,S053,شهرری,5,5
+without_replacement,S055,شهرک اکباتان,5,5
+without_replacement,S057,شهید آرمان علی وردی,0,0
+without_replacement,S060,شهید بهشتی,7,7
+without_replacement,S061,شهید حقانی,9,7
+without_replacement,S062,شهید دادمان,10,7
+without_replacement,S072,شهید نواب صفوی,10,10
+without_replacement,S075,شهیدان باقری,3,3
+without_replacement,S084,فرهنگسرا,2,2
+without_replacement,S087,قائم,12,12
+without_replacement,S090,مدافعان سلامت,7,6
+without_replacement,S100,میدان جهاد,7,6
+without_replacement,S102,میدان حضرت ولی عصر(عج),5,5
+without_replacement,S106,میدان قیام,6,6
+without_replacement,S107,میدان محمدیه,8,8
+without_replacement,S123,چیتگر,6,5
+with_S020,C01,اسکان مدیریت بحران,0,0
+with_S020,C02,باشگاه و سوله ی مدیریت بحران,0,0
+with_S020,C03,سالن ورزشی مدیریت بحران,0,0
+with_S020,C04,سالن ورزشی مدیریت بحران خاوران,0,0
+with_S020,C05,ستاد مدیریت بحران,7,7
+with_S020,C06,ستاد مدیریت بحران منطقه پنج,11,11
+with_S020,C07,سوله مدیریت بحران,0,0
+with_S020,C08,سوله مدیریت بحران بیمه (تزریق واکسن کرونا),6,6
+with_S020,C09,سوله مدیریت بحران شهید عراقی,0,0
+with_S020,C10,سوله مدیریت بحران منطقه ۱۶,0,0
+with_S020,C11,سوله مدیریت بحران منطقه ۱۸,3,3
+with_S020,C12,مدیریت بحران,6,6
+with_S020,C13,مدیریت بحران منطقه ۱۵,0,0
+with_S020,C14,مدیریت بحران منطقه ۲۱,0,0
+with_S020,C15,مدیریت ستاد بحران و پدافند غیرعامل شهرداری تهران منطقه شش,15,15
+with_S020,C16,پایگاه اورژانس و ستاد بحران,0,0
+with_S020,C17,پایگاه مدیریت بحران - سوله بحران,14,14
+with_S020,C18,پایگاه مدیریت بحران فتح,0,0
+with_S020,C19,پایگاه ویژه ستاد مدیریت بحران منطقه ۵,6,6
+with_S020,C20,پایگاه پشتیبانی مدیریت بحران,3,3
+with_S020,C21,پایگاه پشتیبانی مدیریت بحران,12,12
+with_S020,C22,سازمان جمعیت هلال احمر,0,0
+with_S020,C23,سازمان مدیریت بحران کشور,12,12
+with_S020,C24,مدیریت بحران شهر تهران,0,0
+with_S020,C25,مرکز کنترل مدیریت بحران شهرداری تهران,0,0
+with_S020,C26,جمعیت هلال احمر منطقه ۱۳,12,12
+with_S020,C27,مرکز اهدای خون,0,0
+with_S020,C28,هلال احمر,0,0
+with_S020,C29,هلال احمر منطقه ۱۴,0,0
+with_S020,C30,پایگاه امداد و نجات هلال احمر,0,0
+with_S020,S001,آزادگان,7,7
+with_S020,S006,ارم سبز,6,5
+with_S020,S018,تئاتر شهر,6,4
+with_S020,S019,تجریش,9,9
+with_S020,S020,تهرانپارس,3,3
+with_S020,S029,دانشگاه تربیت مدرس,9,8
+with_S020,S031,دانشگاه علم و صنعت,6,6
+with_S020,S032,دروازه دولت,6,6
+with_S020,S033,دروازه شمیران,8,7
+with_S020,S035,دکتر شریعتی,9,9
+with_S020,S046,شهدای دولت آباد,10,7
+with_S020,S049,شهدای کن,9,7
+with_S020,S053,شهرری,5,5
+with_S020,S055,شهرک اکباتان,5,4
+with_S020,S057,شهید آرمان علی وردی,0,0
+with_S020,S060,شهید بهشتی,7,7
+with_S020,S061,شهید حقانی,9,9
+with_S020,S062,شهید دادمان,10,10
+with_S020,S072,شهید نواب صفوی,10,9
+with_S020,S075,شهیدان باقری,3,1
+with_S020,S084,فرهنگسرا,2,1
+with_S020,S087,قائم,12,12
+with_S020,S090,مدافعان سلامت,7,7
+with_S020,S100,میدان جهاد,7,7
+with_S020,S102,میدان حضرت ولی عصر(عج),5,5
+with_S020,S106,میدان قیام,6,6
+with_S020,S107,میدان محمدیه,8,7
+with_S020,S123,چیتگر,6,6
