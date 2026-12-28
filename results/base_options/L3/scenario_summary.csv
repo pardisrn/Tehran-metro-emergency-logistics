@@ -1,0 +1,10 @@
+﻿scenario,hospitals_with_shortage_before_first_delivery,hospitals_with_any_shortage,first_shortage_min,initial_reserve_kits,external_kits,shortage_at_horizon_kits,reserve_hours,motorcycles_staged_total,shortage_optimal,fleet_optimal,arrival_stage_optimal,solve_mode,crisis_level,metro_open_min,shortage_at_4h_kits,hospital_count_without_modeled_metro_chain,horizon_backlog_without_modeled_metro_chain_kits,hospitals_short_at_4h,hospitals_with_shortage_0_to_4h,hospitals_with_shortage_after_4h,peak_backlog_0_to_4h_kits,peak_backlog_after_4h_kits,first_metro_delivery_min,last_metro_delivery_min,shortage_at_8h_kits,metro_delivered_after_8h_kits,observation_horizon_min,metro_delivered_by_4h_kits,metro_delivered_after_4h_kits,direct_delivered_kits,feeder_motor_trips,last_mile_motor_trips
+L3_count_20,13,141,180.0,776,1484,1232,4.0,339,True,False,False,service,L3,20,32,16,224,13,13,141,32,1234,120,720,498,400,720,518,910,56,362.0,734.0
+L3_count_22,4,143,180.0,776,1484,1232,4.0,339,True,False,False,service,L3,20,8,7,56,4,4,143,8,1234,120,720,504,405,720,473,955,56,352.0,778.0
+L3_count_23,3,138,180.0,776,1714,1002,4.0,339,True,False,False,service,L3,20,4,5,28,2,3,138,4,1012,120,720,332,468,720,580,1078,56,412.0,900.0
+L3_count_24,2,131,180.0,776,1944,772,4.0,339,True,False,False,service,L3,20,2,4,14,1,2,131,2,790,120,720,170,535,720,552,1336,56,455.0,1032.0
+L3_count_25,2,129,180.0,776,2174,542,4.0,339,True,False,False,service,L3,20,0,3,0,0,2,129,2,560,120,720,0,591,720,639,1479,56,511.0,1110.0
+L3_count_26,2,128,180.0,776,2178,538,4.0,339,True,False,False,service,L3,20,0,3,0,0,2,128,2,559,120,720,0,597,720,640,1482,56,515.0,1115.0
+L3_count_27,3,128,180.0,776,2180,536,4.0,339,True,False,False,service,L3,20,0,3,0,0,3,128,3,547,120,720,0,594,720,634,1490,56,515.0,1120.0
+L3_count_28,5,128,180.0,776,2180,536,4.0,339,True,False,False,service,L3,20,0,3,0,0,5,128,5,547,120,720,0,591,720,578,1546,56,509.0,1132.0
+L3_count_29,5,128,180.0,776,2176,540,4.0,339,True,False,False,service,L3,20,0,3,0,0,5,128,5,542,120,720,0,590,720,659,1461,56,518.0,1089.0

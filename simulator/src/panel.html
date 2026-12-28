@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زلزله و تأمین اضطراری</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1821;--panel:#152431;--border:#2c4252;--text:#edf4f5;--dim:#b3c9d6;--lime:#c0f1a0;--blue:#77dcec;--red:#ff9e86;--yellow:#f9d181}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:13px/1.72 Tahoma,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--lime)}
+button,select{background:#1b3040;border:1px solid #3b5668;border-radius:7px;padding:5px 10px}
+button:hover,select:hover{border-color:var(--lime)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue)}
+select{width:100%;padding:7px 6px}label,summary{cursor:pointer}h2,h3,p{margin:0}h2{font-size:15px}h3{font-size:13px}
+bdi,.num{font-variant-numeric:tabular-nums}small,.dim{font-size:12px;color:var(--dim)}.hot{color:var(--red)}.ok{color:var(--lime)}.cold{color:var(--blue)}
+.wrap{max-width:1550px;margin:auto;padding:14px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden;min-width:0}
+.pad{padding:14px}.stack{display:grid;gap:12px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.accent,[aria-pressed=true]:not([data-check]){background:var(--lime);color:#142724;font-weight:bold;border-color:var(--lime)}
+.key{margin:13px 0 2px}.key bdi{color:var(--lime);font-size:15px}input[type=range]{direction:ltr;display:block;width:100%;margin:1px 0;height:20px}
+#event{margin:11px 0 0}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);direction:ltr}
+details{border-top:1px solid var(--border);margin-top:11px;padding-top:9px}summary{color:var(--blue)}details label{display:block;margin:10px 0 4px}
+#coords{direction:ltr;text-align:center;font:12px/2 monospace;color:var(--dim)}
+.site{padding:10px 0;border-bottom:1px solid var(--border)}.site:last-child{border:0;padding-bottom:0}
+.badge{display:inline-grid;place-items:center;min-width:23px;background:var(--lime);color:#172924;border-radius:6px;margin-left:4px;font-weight:bold}
+.track{height:5px;background:#2c4354;border-radius:4px;overflow:hidden;margin:6px 0}.track i{display:block;background:var(--lime);height:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 0}.stats>div{padding:0 15px;border-left:1px solid var(--border)}.stats>div:last-child{border:0}
+.stats strong{display:block;font: bold 23px/1.5 Tahoma,Arial,sans-serif}.stats span{color:var(--dim);font-size:12px}
+#geo{width:100%;height:clamp(340px,46vh,565px);display:block;background:#0d1b27;touch-action:none;cursor:grab;direction:ltr}
+#geo:active{cursor:grabbing}.toolbar{padding:9px 13px}.toolbar button{min-width:32px;padding:3px 8px}
+.legend{display:flex;gap:6px 15px;align-items:center;flex-wrap:wrap;padding:9px 13px;font-size:12px}
+.legend i{display:inline-block;width:11px;height:4px;vertical-align:middle;border-radius:2px;margin-left:4px}
+.legend label{white-space:nowrap}.legend input{vertical-align:middle}
+#plot{width:100%;height:68px;display:block;direction:ltr}.timeline{display:grid;grid-template-columns:auto minmax(50px,1fr) 55px auto;align-items:center;gap:10px;direction:ltr}.timeline button{padding:4px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.scroll{overflow:auto;max-height:430px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--border)}th{background:#203545;position:sticky;top:0;color:var(--dim)}td button{padding:2px 6px}
+.note{padding:10px 13px;background:#1f303e;color:#cadde4;border-right:3px solid var(--yellow);border-radius:6px;font-size:12px}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#07141af2;padding:7px 11px;border:1px solid #47606a;border-radius:8px;max-width:280px;font-size:12px}
+#method p{margin:9px 0;color:#ccdae2}#method a{color:var(--blue)}.sub{margin:6px 0}.sep{border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+@media(min-width:1450px){.wrap{grid-template-columns:340px minmax(0,1fr)}}
+@media(max-width:1020px){.wrap{grid-template-columns:264px minmax(0,1fr);padding:8px;gap:8px}.stats>div{padding:0 8px}.stats strong{font-size:19px}.stats span{font-size:11px}.pad{padding:11px}#geo{height:340px}}
+@media(max-width:780px){.wrap{display:flex;flex-direction:column}.stack,aside{width:100%}aside.stack{display:contents}#params{width:100%;order:0}#sites{width:100%;order:2}#main{order:1;display:contents}#results,#playback,#mapbox,#metrics{width:100%;order:1}#results{order:3}#method{width:100%;order:4}.stats{grid-template-columns:1fr 1fr;gap:8px 0}.stats>div:nth-child(2){border:0}#geo{height:290px}.key{margin-top:6px}.slidergrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.slidergrid>div:last-child{grid-column:span 2}.toolbar{padding:8px}.legend{gap:4px 9px}#coords{display:none}}
+</style></head>
+<body>
+<div class="wrap">
+<aside class="stack">
+<div class="panel pad" id="params">
+<div class="row"><h2>مشخصات زلزله</h2><button id="reset">بازنشانی</button></div>
+<select id="event" aria-label="سناریوی زلزله"></select>
+<div class="slidergrid">
+<div><label class="row key" for="mw">بزرگی گشتاوری <bdi id="mout"></bdi></label><input id="mw" type="range" min="5" max="7.5" step=".1"></div>
+<div><label class="row key" for="depth">عمق کانون <bdi id="hout"></bdi></label><input id="depth" type="range" min="5" max="20" step="1"></div>
+<div><label class="row key" for="position">رومرکز روی گسل <bdi id="pout"></bdi></label><input id="position" type="range" min="0" max="100" step="1">
+<div class="ticks"><span>غرب</span><span>مرکز</span><span>شرق</span></div></div></div>
+<div id="coords"></div>
+<details><summary>تنظیمات پوشش، ظرفیت و خاک</summary>
+<label for="layout">توزیع تقاضای ۲۹۴ کیت</label><select id="layout"><option value="original">۷ نقطهٔ تقاضای اصلی × ۴۲</option><option value="line">۱۴ بخش مساوی گسل × ۲۱</option></select>
+<label for="radius">شعاع پوشش و تخصیص</label><select id="radius"><option value="8">۸ کیلومتر</option><option value="10">۱۰ کیلومتر</option><option value="12">۱۲ کیلومتر</option><option value="15">۱۵ کیلومتر</option></select>
+<label for="proxy">سقف پایه برای مراکز فاقد دادهٔ تخت</label><select id="proxy"><option value="0">حذف از انتخاب</option><option value="50">۵۰ کیت فرضی</option><option value="100">۱۰۰ کیت فرضی</option><option value="150">۱۵۰ کیت فرضی</option></select>
+<label for="vs">سرعت موج برشی فرضی (Vs30)</label><select id="vs"><option value="360">۳۶۰ متر بر ثانیه</option><option value="550">۵۵۰ متر بر ثانیه</option><option value="750">۷۵۰ متر بر ثانیه</option></select>
+<label for="limit">آستانهٔ فرضی حذف بیمارستان (PGA)</label><select id="limit"><option value=".4">۰٫۴۰ g</option><option value=".55">۰٫۵۵ g</option><option value=".7">۰٫۷۰ g</option></select>
+</details>
+<div class="sep dim"><span class="hot">سناریوی پژوهشی با آستانه‌های فرضی</span><br>حداقل فاصلهٔ مستقیم بین هر دو مقصد <b class="ok">۱۰ کیلومتر</b> است و در هیچ سناریویی کاهش نمی‌یابد.</div>
+</div>
+<div id="sites" class="panel pad"></div>
+</aside>
+<div id="main" class="stack">
+<div id="metrics" class="panel stats" aria-live="polite"></div>
+<div class="panel" id="mapbox">
+<div class="row toolbar"><h2>پوشش گسل شمال تهران</h2><div class="row"><button id="minus" aria-label="کوچک‌نمایی">−</button><button id="home">نمای گسل</button><button id="plus" aria-label="بزرگ‌نمایی">+</button></div></div>
+<svg id="geo" role="img" aria-label="نقشهٔ جغرافیایی گسل، خطوط مترو و بیمارستان‌های منتخب" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="legend"><span><i style="background:#c0f1a0"></i>گسل تحت پوشش</span><span><i style="background:#ff9179"></i>بدون پوشش</span><span style="color:#ffb564">◎ رومرکز</span><span style="color:#ffdc89">◆ تقاضا</span><span class="cold">━ مسیر مترو</span><span class="hot">× اختلال</span></div>
+<div class="legend" style="border-top:1px solid var(--border)"><label><input type="checkbox" id="rings" checked>شعاع پوشش</label><label><input id="roads" type="checkbox" checked>مسیرهای حمل</label><label><input id="other" type="checkbox">سایر بیمارستان‌ها</label><label><input id="links" type="checkbox">تخصیص تقاضا</label><label><input id="shaking" type="checkbox">شدت لرزش</label></div>
+</div>
+<div class="panel pad" id="playback">
+<div class="row"><h2>کسری در زمان انتخابی</h2><span id="current"></span></div>
+<svg id="plot" viewBox="0 0 960 70" preserveAspectRatio="none" aria-label="کمبود در بازه‌های نیم‌ساعته"></svg>
+<div class="timeline"><button id="play" class="accent">پخش</button><input id="time" type="range" min="0" max="720" step="30" value="240" aria-label="دقیقه پس از زلزله"><b id="clock"></b><button id="restart">از ابتدا</button></div>
+<div class="row sub dim" id="summary"></div>
+</div>
+<div class="panel pad" id="results">
+<div class="row"><h2>گزارش سناریو</h2><div><button id="csv">دریافت CSV</button> <button id="json">دادهٔ کامل JSON</button></div></div>
+<div style="height:12px"></div><div class="tabs" id="nav"></div><div id="grid"></div>
+</div>
+<div class="panel pad" id="method">
+<div class="note">این شبیه‌سازی برای مطالعهٔ دانشگاهی است. باز بودن بیمارستان، ظرفیت واقعی، ایمنی سازه یا امکان عبور قطار پس از حادثه را تأیید نمی‌کند.</div>
+<details><summary>روش محاسبه و محدودیت‌ها</summary>
+<p>دو شبیه‌ساز قبلی بدون تغییر در زبانه‌های دیگر قابل مشاهده‌اند. پارامترهای این صفحه فقط در همین زبانه اثر دارند.</p>
+<p>رومرکز بر مبنای طول رد گسل ME_IR108 انتخاب می‌شود. میانهٔ شتاب اوج زمین با رابطهٔ Akkar و همکاران (۲۰۱۴) برای فاصلهٔ کانونی، زاویهٔ لغزش ۶۰ درجه و خاک یکنواخت تخمین زده می‌شود. منبع نقطه‌ای، به‌ویژه در رخداد بزرگ نزدیک گسل، تقریب ساده‌ای است. نقشهٔ شدت، شتاب بر حسب g را نشان می‌دهد.</p>
+<p>مقصد باید در نوار ۳ تا ۱۰ کیلومتری رد گسل، در دسترس یک هاب تا ۵ کیلومتر و دارای مسیر ریلی از یک پایگاه با دسترسی اولیه تا ۲ کیلومتر باشد. فاصلهٔ مقصدها روی بیضوی WGS84 اندازه‌گیری می‌شود. مراکز تخصصی برای دریافت کیت یکسان مجازند. انتقال بیمار مدل نشده است.</p>
+<p>سقف پایه برابر جزء صحیح ۲۱٪ تعداد تخت‌های گزارش‌شده یا سقف فرضی انتخابی است. در ۵۰، ۷۵ و ۱۰۰ درصد آستانهٔ حذف، ظرفیت به‌ترتیب به ۷۵، ۵۰ و صفر درصد می‌رسد. این ضرایب و تمام آستانه‌های اختلال، فرض سناریو هستند و برای تهران کالیبره نشده‌اند.</p>
+<p>تمام مجموعه‌های سازگار با فاصله بررسی می‌شوند. اول تعداد کیت‌های قابل تخصیص با جریان بیشینه و سپس طول پوشش بهینه می‌شود. در تساوی، فاصله، شتاب و زمان مسیر معیار ترجیح‌اند. هر مقصد فعال حداقل یک کیت دارد. پوشش هندسی از نمونه‌های تقریباً ۲۰۰ متری روی کل رد گسل به دست می‌آید و تضمین تأمین تقاضا نیست.</p>
+<p>هاب با شتاب ۰٫۴۵، قطعهٔ مسیر با بیشینهٔ شتاب ابتدا، وسط یا انتها برابر ۰٫۵ و ایستگاه و پایگاه با شتاب ۰٫۵۵ g یا بیشتر غیرفعال می‌شوند. زمان انتظار بازگشایی بر حسب شتاب مسیر ۶۰ تا ۲۴۰ دقیقه است. حرکت‌ها با گام نیم‌ساعته، موجودی اولیه و سقف ۳۰ کیت به ازای هر هاب در هر گام زمان‌بندی می‌شوند. تعداد موتور محدود نشده است. ارسال با قاعدهٔ زودترین رسیدن انجام می‌شود و بهینه‌بودن زمان‌بندی تضمین نمی‌شود.</p>
+<p>موجودی آغازین هر مقصد تا ۸ کیت است. کمبود هر لحظه مجموع کسری مراکز و سهم تقاضای بدون تخصیص تا همان زمان است. مسیر موتور با خط مستقیم نمایش داده می‌شود و ضریب انحراف در زمان سفر لحاظ شده است. جزئیات و منابع در راهنمای همراه پروژه آمده‌اند.</p>
+</details><div class="dim sub">داده‌های مکانی پروژه، مشارکت‌کنندگان OpenStreetMap و پایگاه گسل‌های فعال GEM</div>
+</div>
+</div></div><div hidden id="tip"></div>
+<script>
+const DATA=/*DATA*/;
+/*ENGINE*/
+const $=id=>document.getElementById(id),sim=simulator(DATA),{N,edges}=sim;
+const fa=(x,d=0)=>x==null?'—':Number(x).toLocaleString('fa-IR',{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=i=>N[i].name.replace(/^ب[یي]مارستان\s*/,'');
+const clock=t=>t==null?'—':String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const presets=$('event'),geo=$('geo'),tip=$('tip');
+presets.innerHTML=CASES.map((v,i)=>'<option value="'+i+'">'+v.id+'  ·  '+v.label+'  |  '+v.mw+' Mw · '+v.depth+' km</option>').join('')+'<option value="-1" disabled>سناریوی سفارشی</option>';
+let R,timer,tab=0,report,held=null,bounds=[0,0,1000,460],cacheTable;
+const stats=(k,v,l,c)=>'<div><span>'+k+'</span><strong class="'+c+'">'+v+'</strong><span>'+l+'</span></div>';
+function inputs(){
+ const p={};
+ for(const k in BASE)p[k]=k==='layout'?$(k).value:+$(k).value;
+ return p;
+}
+function set(p){
+ for(const k in BASE)if(k in p)$(k).value=k==='limit'?String(p[k]).replace(/^0/,''):p[k];
+ calculate();
+}
+function calculate(){
+ stop();const p=inputs();
+ presets.value=CASES.findIndex(s=>['mw','depth','position'].every(k=>s[k]===p[k]));
+ $('mout').textContent=fa(p.mw,1)+' Mw';$('hout').textContent=fa(p.depth)+' km';$('pout').textContent=fa(p.position)+'٪';
+ R=sim.run(p);
+ $('coords').textContent=R.ep.lat.toFixed(4)+'° N   ·   '+R.ep.lon.toFixed(4)+'° E';
+ const gap=R.timeline[24].gap;
+ $('metrics').innerHTML=stats('مقصد فعال',fa(R.sites.length),'از '+fa(R.eligible)+' مرکز واجد شرایط','ok')+
+ stats('کمترین فاصله',R.minimum==null?'—':fa(R.minimum,2)+' km',R.minimum==null?'کمتر از دو مقصد':'حداقل مجاز ۱۰ کیلومتر','cold')+
+ stats('پوشش طول گسل',fa(R.coverage*100,1)+'٪',fa(R.coverage*sim.length,1)+' از '+fa(sim.length,1)+' کیلومتر','ok')+
+ stats('کسری پایان ۱۲ ساعت',fa(gap)+' کیت',fa(294-gap)+' از ۲۹۴ کیت تأمین شد',gap?'hot':'ok');
+ $('sites').innerHTML='<div class="row"><h2>مقصدهای فعال</h2><small>سهم از ظرفیت</small></div>'+
+ (R.sites.map((a,j)=>'<div class="site"><b><span class="badge">'+fa(j+1)+'</span>'+esc(name(a.id))+'</b><div class="row"><small>'+a.id+' · '+fa(a.pga,3)+' g</small><span>'+fa(a.qty)+' از '+fa(a.cap)+' کیت'+(a.assumed?' *':'')+'</span></div><div class="track"><i style="width:'+100*a.qty/a.cap+'%"></i></div><div class="row dim"><span>نخستین تحویل بیرونی</span><bdi>'+clock(a.first)+'</bdi></div></div>').join('')||'<p class="hot sub">هیچ مقصد قابل استفاده‌ای با شرایط فعلی پیدا نشد.</p>')+
+ (R.sites.some(a=>a.assumed)?'<p class="dim sub">* سقف اولیهٔ فرضی '+fa(p.proxy)+' کیت برای مرکز فاقد دادهٔ تخت</p>':'')+
+ '<div class="sep row"><span>تقاضای بدون تخصیص</span><b class="'+(R.assigned<294?'hot':'ok')+'">'+fa(294-R.assigned)+' کیت</b></div><div class="row dim"><span>ایستگاه غیرفعال</span><span>'+fa(R.shut.length)+' از '+fa(sim.stations.length)+'</span></div><div class="row dim"><span>قطعهٔ ریلی مسدود</span><span>'+fa(R.blocked.filter(Boolean).length)+' از '+fa(edges.length)+'</span></div>';
+ draw();renderTime();table();
+}
+presets.onchange=()=>set(CASES[+presets.value]);$('reset').onclick=()=>{bounds=[0,0,1000,460];$('time').value=240;set(BASE)};
+for(const k in BASE)$(k).oninput=calculate;
+const xy=p=>[40+(p.lon-51.110388)*1420,80+(35.82-p.lat)*1742],pos=i=>xy(N[i]);
+const path=pts=>'M'+pts.map(a=>a.map(v=>v.toFixed(2)).join(',')).join('L');
+const poly=(pts,color,width,extra='')=>'<path d="'+path(pts)+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" '+extra+'/>';
+const circ=([x,y],r,c,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+extra+'/>';
+const txt=(x,y,t,c='#e1ecf2',size=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'" font-weight="bold" stroke="#0a1823" stroke-width="4" paint-order="stroke">'+esc(t)+'</text>';
+const hint=(t,s)=>'<g data-tip="'+esc(t)+'">'+s+'</g>';
+const info=i=>N[i].name+' · '+i+' · '+fa(R.g[i],3)+' g';
+function draw(){
+ geo.setAttribute('viewBox',bounds.join(' '));
+ let h='<defs><pattern id="gridlines" width="78.6" height="78.6" patternUnits="userSpaceOnUse"><path d="M78.6 0H0V78.6" fill="none" stroke="#1b3140" stroke-width="1"/></pattern></defs><rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#gridlines)"/>';
+ const ep=xy(R.ep);
+ if($('shaking').checked){
+   for(const [a,color] of [[.15,'#47b9ba'],[.25,'#ffc251'],[.4,'#ff9340'],[.55,'#ff5a47']]){
+     let d=0;while(d<80&&ground(R.p.mw,R.p.depth,d,R.p.vs)>=a)d+=.1;
+     if(d)h+=circ(ep,d*15.72,color,'fill-opacity=".13" stroke="'+color+'" stroke-opacity=".44"');
+   }
+   h+=txt(814,435,'PGA   ≥ 0.15  /  0.25  /  0.40  /  0.55 g','#fbd79b',14);
+ }
+ if($('rings').checked)for(const a of R.sites)h+=circ(pos(a.id),15.72*R.p.radius,'#bbee90','stroke="#addf9d" stroke-dasharray="6 5" stroke-opacity=".55" fill-opacity=".056"');
+ const colors=['','#ee6e80','#5092ee','#7ed5ff','#fae26d','#65d48f','#fb90c2','#c18bed'];
+ edges.forEach(([a,b,l],i)=>{h+=poly([pos(a),pos(b)],R.blocked[i]?'#ff785f':colors[+l]||'#8599ab',R.blocked[i]?3:2.4,R.blocked[i]?'stroke-dasharray="4 5"':'opacity=".56"')});
+ for(const i of sim.stations){
+   const [x,y]=pos(i);
+   h+=hint(info(i),R.shut.includes(i)?'<path d="M'+(x-4)+' '+(y-4)+'l8 8m-8 0l8 -8" stroke="#ff8b79" stroke-width="2.7"/>':circ([x,y],2.65,'#93b0c2','stroke="#122331"'));
+ }
+ if($('other').checked)for(const i of sim.hospitals){
+   const a=R.screen[i];h+=hint(info(i)+' · '+reason(a),circ(pos(i),4,a.reason?'#8294a8':'#c3eba5','stroke="#112430" stroke-width="1.3"'));
+ }
+ if($('links').checked)R.sites.forEach(a=>a.flows.forEach((v,j)=>{if(v)h+=hint(fa(v)+' کیت',poly([pos(a.id),xy(R.zones[j])],'#ffda82',1.8,'stroke-dasharray="5 4"'))}));
+ if($('roads').checked){
+   const seen=new Set(),ds=new Set();
+   for(const t of R.trips){
+     const key=t.d+t.s+t.e+t.i;if(seen.has(key))continue;seen.add(key);ds.add(t.d);
+     h+=poly(t.path.map(pos),'#6decfa',3.3,'opacity=".85"');
+     for(const pair of [[t.d,t.s],[t.e,t.i]])h+=poly(pair.map(pos),'#ffdf95',2,'stroke-dasharray="4 4"');
+   }
+   for(const i of ds){const [x,y]=pos(i);h+=hint('پایگاه · '+info(i),'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#ffdb8d" stroke="#122330"/>')}
+ }
+ h+=poly(sim.fault.map(xy),'#101a23',10);
+ for(let j=0;j<R.cover.length;j++)h+=poly([xy(sim.along(j/R.cover.length)),xy(sim.along((j+1)/R.cover.length))],R.cover[j]?'#c0f1a0':'#ff9179',5.2);
+ h+=txt(105,135,'غرب گسل','#ffb49f',15)+txt(909,57,'شرق گسل','#ffb49f',15);
+ for(const z of R.zones){const [x,y]=xy(z);h+=hint(z.name+' · بدون تخصیص '+fa(z.unassigned)+' از '+fa(z.qty),'<path d="M'+x+' '+(y-7)+'l7 7 -7 7 -7 -7Z" stroke="#172531" stroke-width="2" fill="#ffda87"/>')}
+ h+=hint('رومرکز · '+fa(ground(R.p.mw,R.p.depth,0,R.p.vs),3)+' g',circ(ep,16,'none','stroke="#ffac59" stroke-width="2.5"')+circ(ep,8,'#ff903c','stroke="#331f14" stroke-width="2"')+circ(ep,3,'#fff'));
+ h+=txt(ep[0],ep[1]-25,'Mw '+R.p.mw.toFixed(1),'#ffc083',17);
+ R.sites.forEach((a,j)=>{
+   const [x,y]=pos(a.id);let label=name(a.id).replace('فوق تخصصی ','').split(' و چشم')[0];
+   if(label.length>20)label=label.slice(0,19)+'…';
+   h+=hint(info(a.id)+' · '+fa(a.qty)+' کیت',circ([x,y],15,'#c0f1a0','stroke="#0e1e28" stroke-width="3"')+
+    '<text x="'+x+'" y="'+(y+6)+'" fill="#132824" text-anchor="middle" font-size="18" font-weight="bold">'+fa(j+1)+'</text>'+txt(x,y+35,label,'#d9ffc9',16));
+ });
+ h+='<path d="M38 424v7h157.2v-7" fill="none" stroke="#b1c6d3" stroke-width="2"/>'+txt(117,419,'۱۰ کیلومتر','#b1c6d3',13)+txt(966,384,'N','#acc7d6',13)+'<path d="M966 390l-7 20 7-5 7 5Z" fill="#acc7d6"/><g id="dots"></g>';
+ geo.innerHTML=h;dots();
+}
+function dots(){
+ if(!$('dots'))return;
+ const t=+$('time').value;
+ let h='',seen=new Set();
+ if($('roads').checked)for(const a of R.trips){
+   if(t<a.depart||t>=a.arrive)continue;
+   const pts=t<a.rail?[a.d,a.s]:t<a.exit?a.path:[a.e,a.i];
+   const k=pts.join();if(seen.has(k))continue;seen.add(k);
+   const coords=pts.map(pos),f=t<a.rail?(t-a.depart)/(a.rail-a.depart):t<a.exit?(t-a.rail)/(a.exit-a.rail):(t-a.exit)/a.t3;
+   const j=Math.floor(f*(pts.length-1)),u=f*(pts.length-1)-j;
+   h+=circ(coords[j].map((v,b)=>v+(coords[j+1][b]-v)*u),5,'white','stroke="#056c7a" stroke-width="2"');
+ }
+ $('dots').innerHTML=h;
+}
+for(const k of ['other','links','shaking','roads','rings'])$(k).onchange=draw;
+function zoom(f){
+ const [x,y,w,h]=bounds;if(w*f<185||w*f>1600)return;
+ bounds=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];draw();
+}
+$('plus').onclick=()=>zoom(.75);$('minus').onclick=()=>zoom(1/.75);$('home').onclick=()=>{bounds=[0,0,1000,460];draw()};
+geo.onpointerdown=e=>{held=[e.clientX,e.clientY,...bounds];geo.setPointerCapture(e.pointerId)};
+geo.onpointerup=geo.onpointercancel=()=>held=null;
+geo.onpointermove=e=>{
+ const g=e.target.closest('[data-tip]');tip.hidden=!g||!!held;
+ if(held){const [u,v,x,y,w,h]=held,f=geo.getScreenCTM().a;bounds=[x+(u-e.clientX)/f,y+(v-e.clientY)/f,w,h];geo.setAttribute('viewBox',bounds.join(' '))}
+ else if(g){tip.textContent=g.dataset.tip;tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-5,e.clientX+10))+'px';tip.style.top=Math.min(innerHeight-tip.offsetHeight-3,e.clientY+15)+'px'}
+};
+geo.onpointerleave=()=>tip.hidden=true;
+function renderTime(){
+ const t=+$('time').value,a=R.timeline[t/30],peak=Math.max(...R.timeline.map(z=>z.gap));
+ $('clock').textContent=clock(t);
+ $('current').innerHTML='<b class="hot">'+fa(a.gap)+' کیت کسری</b> <span class="dim"> · نیاز '+fa(a.need)+' · موجودی اولیه و تحویل '+fa(a.received)+'</span>';
+ $('plot').innerHTML=R.timeline.map((r,j)=>{
+   const height=2+62*r.gap/(peak||1);
+   return '<rect width="31" x="'+(5+j*38.3)+'" y="'+(67-height)+'" height="'+height+'" rx="3" fill="'+(r.time===t?'#ffac80':r.time<t?'#60bbcc':'#395368')+'"><title>'+clock(r.time)+' · '+fa(r.gap)+'</title></rect>';
+ }).join('');
+ $('summary').innerHTML='<span>اوج کسری '+fa(peak)+' کیت در '+clock(R.timeline.find(z=>z.gap===peak).time)+'</span><span>ساعت ۴ · '+fa(R.timeline[8].gap)+' کیت</span><span>ساعت ۸ · '+fa(R.timeline[16].gap)+' کیت</span>';
+ dots();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='پخش'}
+$('play').onclick=()=>{
+ if(timer)return stop();if(+$('time').value>=720)$('time').value=0;
+ renderTime();$('play').textContent='توقف';timer=setInterval(()=>{$('time').value=+$('time').value+30;renderTime();if(+$('time').value>=720)stop()},700)
+};
+$('restart').onclick=()=>{stop();$('time').value=0;renderTime()};$('time').oninput=()=>{stop();renderTime()};
+$('plot').onclick=e=>{const b=$('plot').getBoundingClientRect();$('time').value=Math.floor((e.clientX-b.left)/b.width*25)*30;stop();renderTime()};
+function reason(a){
+ return ({band:'خارج از نوار ۳ تا ۱۰ کیلومتری',shaking:'عبور از آستانهٔ شتاب',unknown:'فاقد ظرفیت پایه',reach:'خارج از شعاع تقاضا',rail:'بدون مسیر مجاز'})[a.reason]||
+ (R.sites.some(v=>v.id===a.id)?'فعال':R.sites.some(v=>km(N[v.id],N[a.id])<10)?'نزدیک به مقصد منتخب':'واجد شرایط، انتخاب نشده');
+}
+const tabs=['فاصله‌ها','تخصیص کیت','غربال مراکز','سفرها','زمان‌بندی','مقایسهٔ سناریوها'];
+function table(){
+ $('nav').innerHTML=tabs.map((v,k)=>'<button aria-pressed="'+(k===tab)+'" data-k="'+k+'">'+v+'</button>').join('');
+ let title,head,rows;
+ if(tab===0){
+   title='فاصلهٔ مستقیم بین همهٔ زوج‌های منتخب بر حسب کیلومتر';
+   head=['مقصد اول','مقصد دوم','فاصله (km)','کنترل حداقل'];
+   rows=R.pairs.map(v=>[name(v.a),name(v.b),v.km.toFixed(3),v.km>=10?'مجاز':'نامجاز']);
+ }else if(tab===1){
+   title='هر سطر یک نقطهٔ تقاضاست. ستون‌ها سهم هر مقصد را نشان می‌دهند.';
+   head=['نقطهٔ تقاضا','نیاز',...R.sites.map(a=>name(a.id)),'بدون تخصیص'];
+   rows=R.zones.map((z,j)=>[z.name,z.qty,...R.sites.map(a=>a.flows[j]),z.unassigned]);
+ }else if(tab===2){
+   title='ظرفیت پس از اثر لرزش و پیش از اعمال شروط مکانی و حمل';
+   head=['کد','مرکز','وضعیت','فاصله از گسل (km)','PGA (g)','ظرفیت','مبنای ظرفیت'];
+   rows=Object.values(R.screen).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason)||a.pga-b.pga).map(a=>[a.id,name(a.id),reason(a),N[a.id].fault,a.pga.toFixed(3),a.cap,a.assumed?'فرضی':'تخت گزارش‌شده']);
+ }else if(tab===3){
+   title='هر سطر یک محمولهٔ حداکثر پنج‌کیتی است. زمان‌ها از لحظهٔ وقوع زلزله محاسبه می‌شوند.';
+   head=['پایگاه','ورود به شبکه','خروج از شبکه','مقصد','کیت','اعزام','حرکت ریلی','خروج','تحویل','مسیر ریلی'];
+   rows=[...R.trips].sort((a,b)=>a.depart-b.depart).map(a=>[a.d,name(a.s),name(a.e),name(a.i),a.qty,...[a.depart,a.rail,a.exit,a.arrive].map(clock),a.path.join(' → ')]);
+ }else if(tab===4){
+   title='مقادیر در پایان هر گام نیم‌ساعته بر حسب کیت';
+   head=['زمان','نیاز تا این لحظه','موجودی آغازین و تحویل','کمبود',...R.sites.map(a=>'کمبود '+name(a.id))];
+   rows=R.timeline.map(a=>[clock(a.time),a.need,a.received,a.gap,...a.local.map(b=>b.gap)]);
+ }else{
+   title='تنظیمات پوشش، ظرفیت و خاک برای همهٔ سناریوها یکسان است.';
+   head=['سناریو','Mw','عمق (km)','مکان از غرب (%)','مقصدها','کمترین فاصله (km)','پوشش (%)','تخصیص','کسری ساعت ۱۲'];
+   const k=JSON.stringify([R.p.layout,R.p.vs,R.p.limit,R.p.proxy,R.p.radius]);
+   if(cacheTable?.k!==k)cacheTable={k,rows:CASES.map(p=>{const r=sim.run({...R.p,...p});return [p.id+' · '+p.label,p.mw,p.depth,p.position,r.sites.map(a=>a.id).join(' / ')||'—',r.minimum?.toFixed(3)??'—',(100*r.coverage).toFixed(1),r.assigned,r.timeline[24].gap]})};
+   rows=cacheTable.rows;
+ }
+ report=[head,...rows];
+ $('grid').innerHTML='<p class="dim sub">'+title+'</p>'+(rows.length?'<div class="scroll"><table><thead><tr>'+head.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,j)=>'<tr>'+row.map((v,i)=>'<td>'+(tab===5&&!i?'<button data-preset="'+j+'">'+esc(v)+'</button>':'<bdi>'+esc(v)+'</bdi>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="sub">'+(tab===0?'برای محاسبهٔ فاصله دست‌کم دو مقصد لازم است.':'سفری ثبت نشد.')+'</p>');
+}
+$('nav').onclick=e=>{if(e.target.dataset.k!==undefined){tab=+e.target.dataset.k;table()}};
+$('grid').onclick=e=>{if(e.target.dataset.preset!==undefined){set(CASES[+e.target.dataset.preset]);window.scrollTo(0,0)}};
+function save(data,ext){
+ const a=document.createElement('a');a.download='Tehran_M'+R.p.mw+'_H'+R.p.depth+'_P'+R.p.position+(ext==='csv'?'_table'+(tab+1):'')+'.'+ext;
+ a.href=URL.createObjectURL(new Blob([data],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('csv').onclick=()=>save('\ufeff'+report.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'csv');
+$('json').onclick=()=>save(JSON.stringify({...R,nodes:N,edges,trace:sim.fault},null,2),'json');
+set(BASE);
+</script></body></html>

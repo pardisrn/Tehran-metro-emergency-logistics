@@ -1,0 +1,45 @@
+﻿failed_id,failed_station,option,opened_standby,admissible,missing_lines,missing_helper_for,weighted_shortage,shortage_optimal,active_hubs,shortage_at_4h_kits,shortage_at_12h_kits
+S001,آزادگان,with_S020,تهرانپارس,True,,,3661,True,28,12,540
+S001,آزادگان,without_replacement,,True,,,3661,True,27,12,537
+S006,ارم سبز,with_S020,تهرانپارس,True,,,4857,True,28,0,763
+S006,ارم سبز,without_replacement,,True,,,4864,True,27,0,758
+S012,بسیج,with_S020,تهرانپارس,True,,,3190,True,28,4,539
+S012,بسیج,without_replacement,,True,,,3191,True,27,4,539
+S019,تجریش,with_S020,تهرانپارس,True,,,3275,True,28,6,539
+S019,تجریش,without_replacement,,True,,,3276,True,27,6,538
+S031,دانشگاه علم و صنعت,with_S020,تهرانپارس,True,,,2858,True,28,0,540
+S031,دانشگاه علم و صنعت,without_replacement,,True,,,2891,True,27,0,536
+S032,دروازه دولت,with_S020,تهرانپارس,True,,,2969,True,28,4,547
+S032,دروازه دولت,without_replacement,,True,,,2970,True,27,4,544
+S035,دکتر شریعتی,with_S020,تهرانپارس,True,,,2954,True,28,4,540
+S035,دکتر شریعتی,without_replacement,,True,,,2955,True,27,4,536
+S046,شهدای دولت آباد,with_S020,تهرانپارس,True,,,2824,True,28,0,540
+S046,شهدای دولت آباد,without_replacement,,True,,,2825,True,27,0,530
+S049,شهدای کن,with_S020,تهرانپارس,True,,,2859,True,28,0,540
+S049,شهدای کن,without_replacement,,True,,,2859,True,27,0,539
+S053,شهرری,with_S020,تهرانپارس,True,,,3199,True,28,4,540
+S053,شهرری,without_replacement,,True,,,3200,True,27,4,537
+S055,شهرک اکباتان,with_S020,تهرانپارس,True,,,4888,True,28,2,763
+S055,شهرک اکباتان,without_replacement,,True,,,4895,True,27,2,758
+S057,شهید آرمان علی وردی,with_S020,تهرانپارس,True,,,2859,True,28,0,540
+S057,شهید آرمان علی وردی,without_replacement,,True,,,2859,True,27,0,539
+S061,شهید حقانی,with_S020,تهرانپارس,True,,,2954,True,28,4,540
+S061,شهید حقانی,without_replacement,,True,,,2955,True,27,4,538
+S062,شهید دادمان,with_S020,تهرانپارس,True,,,3318,True,28,8,540
+S062,شهید دادمان,without_replacement,,True,,,3319,True,27,8,539
+S075,شهیدان باقری,with_S020,تهرانپارس,True,,,2820,True,28,0,538
+S075,شهیدان باقری,without_replacement,,True,,,2856,True,27,0,542
+S084,فرهنگسرا,with_S020,تهرانپارس,True,,,2870,True,28,2,538
+S084,فرهنگسرا,without_replacement,,True,,,4872,True,27,2,751
+S087,قائم,with_S020,تهرانپارس,True,,,3704,True,28,14,540
+S087,قائم,without_replacement,,True,,,3704,True,27,14,539
+S090,مدافعان سلامت,with_S020,تهرانپارس,True,,,2991,True,28,4,533
+S090,مدافعان سلامت,without_replacement,,True,,,2992,True,27,4,528
+S100,میدان جهاد,with_S020,تهرانپارس,True,,,2949,True,28,4,540
+S100,میدان جهاد,without_replacement,,True,,,2949,True,27,4,539
+S102,میدان حضرت ولی عصر(عج),with_S020,تهرانپارس,True,,,2943,True,28,4,540
+S102,میدان حضرت ولی عصر(عج),without_replacement,,True,,,2944,True,27,4,535
+S106,میدان قیام,with_S020,تهرانپارس,True,,,2933,True,28,4,540
+S106,میدان قیام,without_replacement,,True,,,2934,True,27,4,537
+S123,چیتگر,with_S020,تهرانپارس,True,,,3335,True,28,10,540
+S123,چیتگر,without_replacement,,True,,,3335,True,27,10,534

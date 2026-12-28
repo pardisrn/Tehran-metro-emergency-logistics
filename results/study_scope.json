@@ -1,0 +1,41 @@
+{
+  "designated_count": 29,
+  "primary_count": 23,
+  "auxiliary_only_count": 6,
+  "primary_failures_processed": 23,
+  "snapshot_digest": "dea903175899268bf750f34f5d870d5d00ec973b56d196e4923e01c6157d8f01",
+  "smoke": false,
+  "max_active_hubs": 29,
+  "L3_healthy_active_hubs": 28,
+  "protected_direct_dispatch": [
+    {
+      "source": "C12",
+      "hospital": "H022",
+      "depart_min": 0,
+      "arrive_min": 30,
+      "kits": 28
+    },
+    {
+      "source": "C11",
+      "hospital": "H083",
+      "depart_min": 0,
+      "arrive_min": 60,
+      "kits": 14
+    },
+    {
+      "source": "C20",
+      "hospital": "H101",
+      "depart_min": 0,
+      "arrive_min": 30,
+      "kits": 14
+    }
+  ],
+  "comparison_scope": "Exact for each tested transport program if certified; candidate hub and preparation subsets are enumerated, not the global design space.",
+  "staff_assumed": {
+    "L1": 4,
+    "L2": 6,
+    "L3": 8,
+    "L4": 4
+  },
+  "fleet_scope": "Shared fleet optimized for four baseline operating plans. All selected outages are covered by the reported per-location feasible envelope; robust global minimum is not claimed."
+}

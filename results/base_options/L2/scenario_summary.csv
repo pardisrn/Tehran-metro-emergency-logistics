@@ -1,0 +1,10 @@
+﻿scenario,hospitals_with_shortage_before_first_delivery,hospitals_with_any_shortage,first_shortage_min,initial_reserve_kits,external_kits,shortage_at_horizon_kits,reserve_hours,motorcycles_staged_total,shortage_optimal,fleet_optimal,arrival_stage_optimal,solve_mode,crisis_level,metro_open_min,shortage_at_4h_kits,hospital_count_without_modeled_metro_chain,horizon_backlog_without_modeled_metro_chain_kits,hospitals_short_at_4h,hospitals_with_shortage_0_to_4h,hospitals_with_shortage_after_4h,peak_backlog_0_to_4h_kits,peak_backlog_after_4h_kits,first_metro_delivery_min,last_metro_delivery_min,shortage_at_8h_kits,metro_delivered_after_8h_kits,observation_horizon_min,metro_delivered_by_4h_kits,metro_delivered_after_4h_kits,direct_delivered_kits,feeder_motor_trips,last_mile_motor_trips
+L2_count_20,16,143,210.0,776,1428,706,4.0,292,True,False,False,service,L2,0,20,16,220,16,16,143,20,707,90,720,148,400,720,396,1032,0,352.0,791.0
+L2_count_22,7,143,210.0,776,1428,706,4.0,292,True,False,False,service,L2,0,8,7,88,7,7,143,8,707,90,720,150,405,720,379,1049,0,354.0,846.0
+L2_count_23,5,135,210.0,776,1658,476,4.0,292,True,False,False,service,L2,0,6,5,66,5,5,135,6,485,120,720,36,470,720,472,1186,0,406.0,894.0
+L2_count_24,6,127,210.0,776,1888,246,4.0,292,True,False,False,service,L2,0,5,4,55,4,6,127,6,266,120,720,30,566,720,462,1426,0,438.0,978.0
+L2_count_25,7,22,210.0,776,2090,44,4.0,292,True,False,False,service,L2,0,4,3,44,3,7,18,7,58,120,720,24,667,720,481,1609,0,480.0,1035.0
+L2_count_26,8,19,210.0,776,2090,44,4.0,292,True,False,False,service,L2,0,4,3,44,3,8,14,8,54,120,720,24,649,720,433,1657,0,488.0,1037.0
+L2_count_27,8,13,210.0,776,2090,44,4.0,292,True,False,False,service,L2,0,4,3,44,3,8,8,8,48,120,720,24,688,720,455,1635,0,478.0,1026.0
+L2_count_28,6,11,210.0,776,2090,44,4.0,292,True,False,False,service,L2,0,4,3,44,3,6,8,6,48,120,720,24,648,720,511,1579,0,480.0,996.0
+L2_count_29,7,12,210.0,776,2090,44,4.0,292,True,False,False,service,L2,0,4,3,44,3,7,8,7,48,120,720,24,680,720,452,1638,0,486.0,1036.0

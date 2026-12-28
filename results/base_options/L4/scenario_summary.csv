@@ -1,0 +1,10 @@
+﻿scenario,hospitals_with_shortage_before_first_delivery,hospitals_with_any_shortage,first_shortage_min,initial_reserve_kits,external_kits,shortage_at_horizon_kits,reserve_hours,motorcycles_staged_total,shortage_optimal,fleet_optimal,arrival_stage_optimal,solve_mode,crisis_level,metro_open_min,shortage_at_4h_kits,hospital_count_without_modeled_metro_chain,horizon_backlog_without_modeled_metro_chain_kits,hospitals_short_at_4h,hospitals_with_shortage_0_to_4h,hospitals_with_shortage_after_4h,peak_backlog_0_to_4h_kits,peak_backlog_after_4h_kits,first_metro_delivery_min,last_metro_delivery_min,shortage_at_8h_kits,metro_delivered_after_8h_kits,observation_horizon_min,metro_delivered_by_4h_kits,metro_delivered_after_4h_kits,direct_delivered_kits,feeder_motor_trips,last_mile_motor_trips
+L4_count_20,148,148,150.0,776,1496,1802,4.0,384,True,False,False,service,L4,180,500,16,272,137,148,146,528,1804,240,720,880,402,720,70,1358,68,343.0,608.0
+L4_count_22,148,148,150.0,776,1496,1802,4.0,384,True,False,False,service,L4,180,514,7,68,140,148,144,528,1804,240,720,912,429,720,56,1372,68,338.0,613.0
+L4_count_23,148,148,150.0,776,1726,1572,4.0,384,True,False,False,service,L4,180,500,5,34,137,148,139,528,1582,240,720,743,490,720,70,1588,68,394.0,710.0
+L4_count_24,148,148,150.0,776,1956,1342,4.0,384,True,False,False,service,L4,180,512,4,17,139,148,140,528,1360,240,720,562,545,720,58,1830,68,452.0,878.0
+L4_count_25,148,148,150.0,776,2186,1112,4.0,384,True,False,False,service,L4,180,500,3,0,137,148,130,528,1130,240,720,410,628,720,70,2048,68,498.0,1023.0
+L4_count_26,148,148,150.0,776,2193,1105,4.0,384,True,False,False,service,L4,180,485,3,0,134,148,132,528,1123,240,720,429,654,720,85,2040,68,502.0,1050.0
+L4_count_27,148,148,150.0,776,2193,1105,4.0,384,True,False,False,service,L4,180,485,3,0,134,148,132,528,1116,240,720,423,648,720,85,2040,68,502.0,1062.0
+L4_count_28,148,148,150.0,776,2193,1105,4.0,384,True,False,False,service,L4,180,476,3,0,132,148,131,528,1120,240,720,450,675,720,94,2031,68,503.0,1015.0
+L4_count_29,148,148,150.0,776,2188,1110,4.0,384,True,False,False,service,L4,180,479,3,0,133,148,129,528,1116,240,720,402,621,720,91,2029,68,515.0,1026.0
