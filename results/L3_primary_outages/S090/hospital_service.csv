@@ -1,0 +1,303 @@
+﻿scenario,hospital_id,hospital_name,reserve_hours,initial_reserve_kits,first_external_delivery_min,first_shortage_min,shortage_before_first_external_delivery,total_external_kits,shortage_at_horizon_kits,metro_chain_available
+without_replacement,H001,بیمارستان آیت ا...طالقانی(ره),4.0,8,120.0,720.0,False,27,1,True
+without_replacement,H002,بیمارستان آیت الله کاشانی,4.0,8,180.0,690.0,False,25,3,True
+without_replacement,H003,بیمارستان الغدیر,4.0,8,180.0,,False,28,0,True
+without_replacement,H004,بیمارستان امام حسین(ع),4.0,8,180.0,,False,28,0,True
+without_replacement,H005,بیمارستان امام رضا / ۵۰۱ ارتش,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H006,بیمارستان امیراعلم,4.0,8,180.0,,False,28,0,True
+without_replacement,H007,بیمارستان بعثت نهاجا,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H008,بیمارستان بقیه الله الاعظم,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H009,بیمارستان بهارلو,4.0,8,180.0,,False,28,0,True
+without_replacement,H010,بیمارستان بوعلی,4.0,8,180.0,,False,28,0,True
+without_replacement,H011,بیمارستان تهرانپارس,4.0,8,180.0,,False,28,0,True
+without_replacement,H012,بیمارستان خاتم الانبیاء,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H013,بیمارستان دکتر شریعتی,4.0,8,150.0,570.0,False,27,1,True
+without_replacement,H014,بیمارستان رسول اکرم,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H015,بیمارستان سینا,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H016,بیمارستان شفا یحیائیان,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H017,بیمارستان شهدای تجریش,4.0,8,120.0,720.0,False,27,1,True
+without_replacement,H018,بیمارستان شهدای هفتم تیر,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H019,بیمارستان شهدای گمنام,4.0,8,180.0,660.0,False,24,4,True
+without_replacement,H020,بیمارستان شهدای یافت آباد,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H021,بیمارستان شهید باهنر,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H022,بیمارستان شهید دکتر لواسانی,4.0,8,30.0,,False,28,0,False
+without_replacement,H023,بیمارستان شهید لبافی نژاد,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H024,بیمارستان شهید مدرس,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H025,بیمارستان شهید چمران,4.0,8,150.0,690.0,False,25,3,True
+without_replacement,H026,بیمارستان فرهیختگان,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H027,بیمارستان فیاض بخش,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H028,بیمارستان فیروزآبادی,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H029,بیمارستان فیروزگر,4.0,8,180.0,,False,28,0,True
+without_replacement,H030,بیمارستان قلب تهران,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H031,بیمارستان قلب شهید رجایی,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H032,بیمارستان لقمان حکیم,4.0,8,180.0,,False,28,0,True
+without_replacement,H033,بیمارستان مرکز طبی کودکان,4.0,8,180.0,,False,28,0,True
+without_replacement,H034,بیمارستان مسیح دانشوری,4.0,8,150.0,690.0,False,25,3,True
+without_replacement,H035,بیمارستان مهدیه,4.0,8,180.0,600.0,False,24,4,True
+without_replacement,H036,بیمارستان میلاد,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H037,بیمارستان هوشمند مهدی,4.0,8,150.0,720.0,False,27,1,True
+without_replacement,H038,بیمارستان و درمانگاه فوق تخصصی مرکز درمانی ضیائیان,4.0,8,180.0,690.0,False,25,3,True
+without_replacement,H039,بیمارستان کودکان حضرت علی اصغر,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H040,بیمارستان کودکان حکیم,4.0,8,180.0,720.0,False,27,1,True
+without_replacement,H041,بیمارستان کودکان مفید,4.0,8,120.0,720.0,False,27,1,True
+without_replacement,H042,بیمارستان یاس;مجتمع بیمارستانی یاس (دانشگاه علوم پزشکی تهران),4.0,8,120.0,,False,28,0,True
+without_replacement,H043,مجتمع بیمارستانی امام خمینی,4.0,8,180.0,,False,28,0,True
+without_replacement,H044,بيمارستان شهرام,4.0,4,120.0,540.0,False,14,0,True
+without_replacement,H045,بيمارستان عرفان نيايش,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H046,بیمارستان آبان,4.0,4,150.0,540.0,False,9,5,True
+without_replacement,H047,بیمارستان آتیه,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H048,بیمارستان آراد,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H049,بیمارستان آرمان,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H050,بیمارستان آریا,4.0,4,150.0,540.0,False,14,0,True
+without_replacement,H051,بیمارستان آزادی,4.0,4,180.0,540.0,False,14,0,True
+without_replacement,H052,بیمارستان آسیا,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H053,بیمارستان آیت‌الله اشرفی اصفهانی,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H054,بیمارستان ابن‌سینا,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H055,بیمارستان اختر,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H056,بیمارستان اقبال,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H057,بیمارستان البرز,4.0,4,180.0,540.0,False,12,2,True
+without_replacement,H058,بیمارستان امام سجاد ناجا,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H059,بیمارستان امید,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H060,بیمارستان امیرالمؤمنین,4.0,4,,180.0,True,0,14,False
+without_replacement,H061,بیمارستان انصاری,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H062,بیمارستان اکبر آبادی,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H063,بیمارستان ایرانشهر,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H064,بیمارستان ایرانمهر,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H065,بیمارستان ایرانیان,4.0,4,180.0,540.0,False,14,0,True
+without_replacement,H066,بیمارستان بابک,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H067,بیمارستان بازرگانان,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H068,بیمارستان بانک ملی ایران,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H069,بیمارستان باهر,4.0,4,150.0,540.0,False,14,0,True
+without_replacement,H070,بیمارستان برکت,4.0,4,180.0,540.0,False,14,0,True
+without_replacement,H071,بیمارستان بهمن,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H072,بیمارستان بیماری‌های خاص شرق تهران,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H073,بیمارستان تأمین اجتماعی چهاردانگه,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H074,بیمارستان تریتا,4.0,4,150.0,540.0,False,9,5,True
+without_replacement,H075,بیمارستان تندیس,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H076,بیمارستان تهران,4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H077,بیمارستان تهران کلینیک,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H078,بیمارستان توس,4.0,4,120.0,510.0,False,10,4,True
+without_replacement,H079,بیمارستان جامع بانوان آرش,4.0,4,150.0,510.0,False,14,0,True
+without_replacement,H080,بیمارستان جرجانی,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H081,بیمارستان جم,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H082,بیمارستان خانواده ارتش,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H083,بیمارستان خیریه امام علی,4.0,4,60.0,,False,14,0,False
+without_replacement,H084,بیمارستان خیریه حضرت صدیقه زهرا,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H085,بیمارستان دادگستری,4.0,4,180.0,540.0,False,12,2,True
+without_replacement,H086,بیمارستان دکتر سپیر,4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H087,بیمارستان دکترمعیری,4.0,4,150.0,510.0,False,11,3,True
+without_replacement,H088,بیمارستان دی,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H089,بیمارستان رسالت,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H090,بیمارستان ساسان,4.0,4,150.0,540.0,False,14,0,True
+without_replacement,H091,بیمارستان سلامت فردا,4.0,4,210.0,180.0,True,8,6,True
+without_replacement,H092,بیمارستان سوم شعبان,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H093,بیمارستان سیدالشهدا,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H094,بیمارستان شرکت نفت,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H095,بیمارستان شریعت رضوی,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H096,بیمارستان شهریار,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H097,بیمارستان شهید صنیع خانی,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H098,بیمارستان صدر (به آفرین),4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H099,بیمارستان طرفه,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H100,بیمارستان عرفان,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H101,بیمارستان علوم مغز و اعصاب ایران,4.0,4,30.0,,False,14,0,False
+without_replacement,H102,بیمارستان عیوض زاده (سورنا),4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H103,بیمارستان غیاثی,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H104,بیمارستان فارابی,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H105,بیمارستان فجر,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H106,بیمارستان فرمانیه,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H107,بیمارستان فوق تخصصی صارم,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H108,بیمارستان فوق تخصصی عدل,4.0,4,,180.0,True,0,14,False
+without_replacement,H109,بیمارستان فوق تخصصی محک,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H110,بیمارستان فوق تخصصی نیکان غرب و چشم آفتاب,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H111,بیمارستان فوق تخصصی گلستان نداجا,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H112,بیمارستان قلب جماران,4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H113,بیمارستان قمر بنی هاشم,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H114,بیمارستان لاله,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H115,بیمارستان لولاگر,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H116,بیمارستان مادران,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H117,بیمارستان محب کوثر,4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H118,بیمارستان مدائن,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H119,بیمارستان مردم,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H120,بیمارستان مروستی,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H121,بیمارستان مصطفی خمینی,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H122,بیمارستان مفرح,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H123,بیمارستان مهر,4.0,4,150.0,540.0,False,12,2,True
+without_replacement,H124,بیمارستان مهراد,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H125,بیمارستان موقوفه نور افشار,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H126,بیمارستان نجمیه,4.0,4,180.0,540.0,False,14,0,True
+without_replacement,H127,بیمارستان نیکان,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H128,بیمارستان نیکان سپید,4.0,4,210.0,180.0,True,8,6,True
+without_replacement,H129,بیمارستان هاجر,4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H130,بیمارستان هاشمی رفسنجانی,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H131,بیمارستان هاشمی نژاد,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H132,بیمارستان هدایت,4.0,4,150.0,540.0,False,9,5,True
+without_replacement,H133,بیمارستان و زایشگاه پاسارگاد,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H134,بیمارستان ولی عصر عج,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H135,بیمارستان ولیعصر(عج)فراجا,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H136,بیمارستان پارسا,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H137,بیمارستان پارسیان,4.0,4,120.0,540.0,False,9,5,True
+without_replacement,H138,بیمارستان پاستور نو,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H139,بیمارستان پیامبران,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H140,بیمارستان کسری,4.0,4,150.0,540.0,False,9,5,True
+without_replacement,H141,بیمارستان کودکان بهرامی,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H142,بیمارستان کودکان تهران,4.0,4,180.0,510.0,False,14,0,True
+without_replacement,H143,بیمارستان کودکان شهید محمدحسین فهمیده,4.0,4,180.0,510.0,False,8,6,True
+without_replacement,H144,بیمارستان کیان,4.0,4,120.0,540.0,False,9,5,True
+without_replacement,H145,بیمارستان یاس سپید,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H146,بیمارستان ۱۵ خرداد,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H147,بیمارستان ۵۰۲ ارتش,4.0,4,180.0,510.0,False,13,1,True
+without_replacement,H148,بیمارستان ۵۰۵ ارتش,4.0,4,150.0,510.0,False,8,6,True
+without_replacement,H149,مجتمع پزشکی حضرت فاطمه الزهرا,4.0,4,180.0,540.0,False,9,5,True
+without_replacement,H150,مرکز فوق تخصصی آموزشی،درمانی جراحی ترمیمی و پلاستیک حضرت فاطمه(س),4.0,4,120.0,510.0,False,8,6,True
+without_replacement,H151,مرکز پزشکی شهید شوریده,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H001,بیمارستان آیت ا...طالقانی(ره),4.0,8,180.0,720.0,False,27,1,True
+with_S020,H002,بیمارستان آیت الله کاشانی,4.0,8,180.0,690.0,False,25,3,True
+with_S020,H003,بیمارستان الغدیر,4.0,8,180.0,,False,28,0,True
+with_S020,H004,بیمارستان امام حسین(ع),4.0,8,120.0,,False,28,0,True
+with_S020,H005,بیمارستان امام رضا / ۵۰۱ ارتش,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H006,بیمارستان امیراعلم,4.0,8,180.0,,False,28,0,True
+with_S020,H007,بیمارستان بعثت نهاجا,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H008,بیمارستان بقیه الله الاعظم,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H009,بیمارستان بهارلو,4.0,8,180.0,,False,28,0,True
+with_S020,H010,بیمارستان بوعلی,4.0,8,180.0,,False,28,0,True
+with_S020,H011,بیمارستان تهرانپارس,4.0,8,120.0,,False,28,0,True
+with_S020,H012,بیمارستان خاتم الانبیاء,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H013,بیمارستان دکتر شریعتی,4.0,8,120.0,720.0,False,27,1,True
+with_S020,H014,بیمارستان رسول اکرم,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H015,بیمارستان سینا,4.0,8,120.0,720.0,False,27,1,True
+with_S020,H016,بیمارستان شفا یحیائیان,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H017,بیمارستان شهدای تجریش,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H018,بیمارستان شهدای هفتم تیر,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H019,بیمارستان شهدای گمنام,4.0,8,180.0,690.0,False,25,3,True
+with_S020,H020,بیمارستان شهدای یافت آباد,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H021,بیمارستان شهید باهنر,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H022,بیمارستان شهید دکتر لواسانی,4.0,8,30.0,,False,28,0,False
+with_S020,H023,بیمارستان شهید لبافی نژاد,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H024,بیمارستان شهید مدرس,4.0,8,120.0,720.0,False,27,1,True
+with_S020,H025,بیمارستان شهید چمران,4.0,8,180.0,660.0,False,24,4,True
+with_S020,H026,بیمارستان فرهیختگان,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H027,بیمارستان فیاض بخش,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H028,بیمارستان فیروزآبادی,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H029,بیمارستان فیروزگر,4.0,8,150.0,,False,28,0,True
+with_S020,H030,بیمارستان قلب تهران,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H031,بیمارستان قلب شهید رجایی,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H032,بیمارستان لقمان حکیم,4.0,8,180.0,,False,28,0,True
+with_S020,H033,بیمارستان مرکز طبی کودکان,4.0,8,180.0,,False,28,0,True
+with_S020,H034,بیمارستان مسیح دانشوری,4.0,8,150.0,690.0,False,25,3,True
+with_S020,H035,بیمارستان مهدیه,4.0,8,180.0,690.0,False,25,3,True
+with_S020,H036,بیمارستان میلاد,4.0,8,120.0,720.0,False,27,1,True
+with_S020,H037,بیمارستان هوشمند مهدی,4.0,8,120.0,570.0,False,27,1,True
+with_S020,H038,بیمارستان و درمانگاه فوق تخصصی مرکز درمانی ضیائیان,4.0,8,180.0,660.0,False,24,4,True
+with_S020,H039,بیمارستان کودکان حضرت علی اصغر,4.0,8,120.0,720.0,False,27,1,True
+with_S020,H040,بیمارستان کودکان حکیم,4.0,8,180.0,720.0,False,27,1,True
+with_S020,H041,بیمارستان کودکان مفید,4.0,8,150.0,720.0,False,27,1,True
+with_S020,H042,بیمارستان یاس;مجتمع بیمارستانی یاس (دانشگاه علوم پزشکی تهران),4.0,8,120.0,,False,28,0,True
+with_S020,H043,مجتمع بیمارستانی امام خمینی,4.0,8,180.0,,False,28,0,True
+with_S020,H044,بيمارستان شهرام,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H045,بيمارستان عرفان نيايش,4.0,4,150.0,510.0,False,14,0,True
+with_S020,H046,بیمارستان آبان,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H047,بیمارستان آتیه,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H048,بیمارستان آراد,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H049,بیمارستان آرمان,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H050,بیمارستان آریا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H051,بیمارستان آزادی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H052,بیمارستان آسیا,4.0,4,180.0,510.0,False,11,3,True
+with_S020,H053,بیمارستان آیت‌الله اشرفی اصفهانی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H054,بیمارستان ابن‌سینا,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H055,بیمارستان اختر,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H056,بیمارستان اقبال,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H057,بیمارستان البرز,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H058,بیمارستان امام سجاد ناجا,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H059,بیمارستان امید,4.0,4,180.0,540.0,False,14,0,True
+with_S020,H060,بیمارستان امیرالمؤمنین,4.0,4,,180.0,True,0,14,False
+with_S020,H061,بیمارستان انصاری,4.0,4,150.0,510.0,False,14,0,True
+with_S020,H062,بیمارستان اکبر آبادی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H063,بیمارستان ایرانشهر,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H064,بیمارستان ایرانمهر,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H065,بیمارستان ایرانیان,4.0,4,150.0,540.0,False,14,0,True
+with_S020,H066,بیمارستان بابک,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H067,بیمارستان بازرگانان,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H068,بیمارستان بانک ملی ایران,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H069,بیمارستان باهر,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H070,بیمارستان برکت,4.0,4,120.0,540.0,False,9,5,True
+with_S020,H071,بیمارستان بهمن,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H072,بیمارستان بیماری‌های خاص شرق تهران,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H073,بیمارستان تأمین اجتماعی چهاردانگه,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H074,بیمارستان تریتا,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H075,بیمارستان تندیس,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H076,بیمارستان تهران,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H077,بیمارستان تهران کلینیک,4.0,4,180.0,540.0,False,12,2,True
+with_S020,H078,بیمارستان توس,4.0,4,120.0,540.0,False,9,5,True
+with_S020,H079,بیمارستان جامع بانوان آرش,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H080,بیمارستان جرجانی,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H081,بیمارستان جم,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H082,بیمارستان خانواده ارتش,4.0,4,180.0,540.0,False,12,2,True
+with_S020,H083,بیمارستان خیریه امام علی,4.0,4,60.0,,False,14,0,False
+with_S020,H084,بیمارستان خیریه حضرت صدیقه زهرا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H085,بیمارستان دادگستری,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H086,بیمارستان دکتر سپیر,4.0,4,120.0,540.0,False,9,5,True
+with_S020,H087,بیمارستان دکترمعیری,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H088,بیمارستان دی,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H089,بیمارستان رسالت,4.0,4,150.0,540.0,False,9,5,True
+with_S020,H090,بیمارستان ساسان,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H091,بیمارستان سلامت فردا,4.0,4,210.0,180.0,True,9,5,True
+with_S020,H092,بیمارستان سوم شعبان,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H093,بیمارستان سیدالشهدا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H094,بیمارستان شرکت نفت,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H095,بیمارستان شریعت رضوی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H096,بیمارستان شهریار,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H097,بیمارستان شهید صنیع خانی,4.0,4,120.0,510.0,False,8,6,True
+with_S020,H098,بیمارستان صدر (به آفرین),4.0,4,150.0,510.0,False,8,6,True
+with_S020,H099,بیمارستان طرفه,4.0,4,150.0,540.0,False,14,0,True
+with_S020,H100,بیمارستان عرفان,4.0,4,120.0,540.0,False,9,5,True
+with_S020,H101,بیمارستان علوم مغز و اعصاب ایران,4.0,4,30.0,,False,14,0,False
+with_S020,H102,بیمارستان عیوض زاده (سورنا),4.0,4,180.0,510.0,False,10,4,True
+with_S020,H103,بیمارستان غیاثی,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H104,بیمارستان فارابی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H105,بیمارستان فجر,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H106,بیمارستان فرمانیه,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H107,بیمارستان فوق تخصصی صارم,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H108,بیمارستان فوق تخصصی عدل,4.0,4,,180.0,True,0,14,False
+with_S020,H109,بیمارستان فوق تخصصی محک,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H110,بیمارستان فوق تخصصی نیکان غرب و چشم آفتاب,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H111,بیمارستان فوق تخصصی گلستان نداجا,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H112,بیمارستان قلب جماران,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H113,بیمارستان قمر بنی هاشم,4.0,4,180.0,510.0,False,12,2,True
+with_S020,H114,بیمارستان لاله,4.0,4,120.0,540.0,False,9,5,True
+with_S020,H115,بیمارستان لولاگر,4.0,4,180.0,540.0,False,14,0,True
+with_S020,H116,بیمارستان مادران,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H117,بیمارستان محب کوثر,4.0,4,120.0,510.0,False,14,0,True
+with_S020,H118,بیمارستان مدائن,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H119,بیمارستان مردم,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H120,بیمارستان مروستی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H121,بیمارستان مصطفی خمینی,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H122,بیمارستان مفرح,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H123,بیمارستان مهر,4.0,4,120.0,540.0,False,14,0,True
+with_S020,H124,بیمارستان مهراد,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H125,بیمارستان موقوفه نور افشار,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H126,بیمارستان نجمیه,4.0,4,150.0,540.0,False,14,0,True
+with_S020,H127,بیمارستان نیکان,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H128,بیمارستان نیکان سپید,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H129,بیمارستان هاجر,4.0,4,120.0,540.0,False,12,2,True
+with_S020,H130,بیمارستان هاشمی رفسنجانی,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H131,بیمارستان هاشمی نژاد,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H132,بیمارستان هدایت,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H133,بیمارستان و زایشگاه پاسارگاد,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H134,بیمارستان ولی عصر عج,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H135,بیمارستان ولیعصر(عج)فراجا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H136,بیمارستان پارسا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H137,بیمارستان پارسیان,4.0,4,180.0,540.0,False,9,5,True
+with_S020,H138,بیمارستان پاستور نو,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H139,بیمارستان پیامبران,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H140,بیمارستان کسری,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H141,بیمارستان کودکان بهرامی,4.0,4,180.0,510.0,False,11,3,True
+with_S020,H142,بیمارستان کودکان تهران,4.0,4,180.0,510.0,False,14,0,True
+with_S020,H143,بیمارستان کودکان شهید محمدحسین فهمیده,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H144,بیمارستان کیان,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H145,بیمارستان یاس سپید,4.0,4,150.0,510.0,False,8,6,True
+with_S020,H146,بیمارستان ۱۵ خرداد,4.0,4,150.0,540.0,False,14,0,True
+with_S020,H147,بیمارستان ۵۰۲ ارتش,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H148,بیمارستان ۵۰۵ ارتش,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H149,مجتمع پزشکی حضرت فاطمه الزهرا,4.0,4,180.0,510.0,False,8,6,True
+with_S020,H150,مرکز فوق تخصصی آموزشی،درمانی جراحی ترمیمی و پلاستیک حضرت فاطمه(س),4.0,4,150.0,540.0,False,14,0,True
+with_S020,H151,مرکز پزشکی شهید شوریده,4.0,4,180.0,540.0,False,14,0,True

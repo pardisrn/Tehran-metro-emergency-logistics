@@ -1,0 +1,59 @@
+﻿location_id,name_fa,type,motorcycles_staged
+C01,اسکان مدیریت بحران,supply_center,0
+C02,باشگاه و سوله ی مدیریت بحران,supply_center,0
+C03,سالن ورزشی مدیریت بحران,supply_center,0
+C04,سالن ورزشی مدیریت بحران خاوران,supply_center,0
+C05,ستاد مدیریت بحران,supply_center,9
+C06,ستاد مدیریت بحران منطقه پنج,supply_center,8
+C07,سوله مدیریت بحران,supply_center,0
+C08,سوله مدیریت بحران بیمه (تزریق واکسن کرونا),supply_center,6
+C09,سوله مدیریت بحران شهید عراقی,supply_center,0
+C10,سوله مدیریت بحران منطقه ۱۶,supply_center,0
+C11,سوله مدیریت بحران منطقه ۱۸,supply_center,3
+C12,مدیریت بحران,supply_center,6
+C13,مدیریت بحران منطقه ۱۵,supply_center,0
+C14,مدیریت بحران منطقه ۲۱,supply_center,0
+C15,مدیریت ستاد بحران و پدافند غیرعامل شهرداری تهران منطقه شش,supply_center,16
+C16,پایگاه اورژانس و ستاد بحران,supply_center,0
+C17,پایگاه مدیریت بحران - سوله بحران,supply_center,9
+C18,پایگاه مدیریت بحران فتح,supply_center,0
+C19,پایگاه ویژه ستاد مدیریت بحران منطقه ۵,supply_center,6
+C20,پایگاه پشتیبانی مدیریت بحران,supply_center,3
+C21,پایگاه پشتیبانی مدیریت بحران,supply_center,6
+C22,سازمان جمعیت هلال احمر,supply_center,0
+C23,سازمان مدیریت بحران کشور,supply_center,8
+C24,مدیریت بحران شهر تهران,supply_center,0
+C25,مرکز کنترل مدیریت بحران شهرداری تهران,supply_center,0
+C26,جمعیت هلال احمر منطقه ۱۳,supply_center,12
+C27,مرکز اهدای خون,supply_center,0
+C28,هلال احمر,supply_center,0
+C29,هلال احمر منطقه ۱۴,supply_center,0
+C30,پایگاه امداد و نجات هلال احمر,supply_center,0
+S001,آزادگان,metro_hub,7
+S006,ارم سبز,metro_hub,6
+S012,بسیج,metro_hub,4
+S018,تئاتر شهر,metro_hub,8
+S019,تجریش,metro_hub,9
+S020,تهرانپارس,metro_hub,3
+S029,دانشگاه تربیت مدرس,metro_hub,9
+S031,دانشگاه علم و صنعت,metro_hub,8
+S032,دروازه دولت,metro_hub,6
+S033,دروازه شمیران,metro_hub,8
+S035,دکتر شریعتی,metro_hub,8
+S046,شهدای دولت آباد,metro_hub,7
+S049,شهدای کن,metro_hub,7
+S053,شهرری,metro_hub,5
+S055,شهرک اکباتان,metro_hub,2
+S057,شهید آرمان علی وردی,metro_hub,0
+S060,شهید بهشتی,metro_hub,7
+S061,شهید حقانی,metro_hub,10
+S062,شهید دادمان,metro_hub,9
+S072,شهید نواب صفوی,metro_hub,10
+S075,شهیدان باقری,metro_hub,3
+S084,فرهنگسرا,metro_hub,2
+S087,قائم,metro_hub,13
+S090,مدافعان سلامت,metro_hub,8
+S100,میدان جهاد,metro_hub,8
+S102,میدان حضرت ولی عصر(عج),metro_hub,6
+S106,میدان قیام,metro_hub,10
+S107,میدان محمدیه,metro_hub,8
